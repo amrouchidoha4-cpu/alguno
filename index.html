@@ -66,7 +66,7 @@
       transform: rotate(-35deg); position: relative;
     }
     .brand-mark::after { content: ""; position: absolute; width: 15px; height: 1.5px; background: var(--lime); left: 8px; top: 16px; transform: rotate(55deg); }
-    .nav-links { display: flex; align-items: center; gap: clamp(15px, 2.1vw, 28px); list-style: none; }
+    .nav-links { display: flex; align-items: center; gap: clamp(15px, 2.1vw, 28px); list-style: none; margin: 0 auto; }
     .nav-links a { color: rgba(255, 255, 255, 0.82); font-size: .88rem; font-weight: 600; transition: color .2s; }
     .nav-links a:hover { color: var(--lime); }
     .nav-cta { padding: 11px 18px; min-height: 42px; font-size: .85rem; }
@@ -270,13 +270,13 @@
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#science">Our approach</a></li>
+        <li><a href="#why-seaweed">Why seaweed?</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#farm">Our farm</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#news">News</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="btn btn-primary nav-cta" href="#contact">Get in touch <span class="arrow">↗</span></a>
     </nav>
   </header>
 
@@ -353,7 +353,26 @@
         </div>
       </div>
     </section>
+<section id="why-seaweed" style="padding:72px 20px; background:#eee9dc;">
+  <div style="max-width:1040px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:48px; align-items:center;">
 
+    <div>
+      <p style="font-size:.8rem; font-weight:800; letter-spacing:.15em; color:#0f766e; text-transform:uppercase; margin-bottom:10px;">Why seaweed?</p>
+      <h2 style="font-size:clamp(1.6rem,4vw,2.3rem); color:#17302e; line-height:1.2; margin-bottom:18px;">A plant of the sea, with benefits on land.</h2>
+
+      <p style="color:#4a5f5c; line-height:1.7; margin-bottom:14px;"><strong style="color:#17302e;">A natural resource:</strong> Seaweed grows without farmland, fresh water or added fertiliser, and it is rich in bioactive compounds such as polysaccharides and minerals.</p>
+
+      <p style="color:#4a5f5c; line-height:1.7; margin-bottom:14px;"><strong style="color:#17302e;">Good for crops:</strong> Research shows that seaweed extracts can help plants absorb nutrients, cope with stresses such as drought and salinity, and strengthen their natural defences. Our own trials showed our biostimulant to be effective.</p>
+
+      <p style="color:#4a5f5c; line-height:1.7;"><strong style="color:#17302e;">Blue Carbon:</strong> As it grows, seaweed absorbs carbon dioxide through photosynthesis. By farming it in the lagoon, we turn this growth into a useful resource for agriculture.</p>
+    </div>
+
+    <div>
+      <img src="IMG/why3.png" alt="Gracilaria gracilis, red seaweed" style="display:block; width:100%; height:420px; object-fit:cover; border-radius:24px; box-shadow:0 20px 50px rgba(7,59,56,.18);">
+    </div>
+
+  </div>
+</section>
     <section class="section products" id="products">
       <div class="container">
         <div class="section-head">
@@ -441,11 +460,11 @@
         </div>
       </div>
     </section>
-<section id="partners" style="padding:72px 20px; background:lab(100% 0.01 -0.01);">
+<section id="partners" style="padding:72px 20px; background:#ffff;">
   <div style="max-width:1040px; margin:auto; text-align:center;">
     <p style="font-size:.8rem; font-weight:800; letter-spacing:.15em; color:#0f766e; text-transform:uppercase; margin-bottom:10px;">Our partners</p>
     <div style="display:flex; flex-wrap:wrap; gap:48px; align-items:center; justify-content:center;">
-      <img src="IMG/ANDA.jpeg" alt="ANDA, National Agency for the Development of Aquaculture" style="height:80px; width:auto; max: width 90px;%; object-fit:contain;">
+      <img src="IMG/ANDA.jpeg" alt="ANDA, National Agency for the Development of Aquaculture" style="height:80px; width:auto; max-width:90px; object-fit:contain;">
       <img src="IMG/Agfund-Logo.png" alt="AGFUND" style="height:80px; width:auto; max-width:150%; object-fit:contain;">
       <img src="IMG/Prince-Talal-Prize-logo.png" alt="Prince Talal Prize" style="height:120px; width:auto; max-width:100%; object-fit:contain;">
 
