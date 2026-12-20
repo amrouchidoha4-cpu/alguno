@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ALGUNO develops seaweed-based solutions for more sustainable agriculture in Nador, Morocco.">
   <meta name="theme-color" content="#073b38">
-  <title>ALGUNO | Marine Biotechnology for Sustainable Agriculture</title>
+  <title>ALGUNO</title>
   <style>
     :root {
       --deep: #073b38;
@@ -178,10 +178,12 @@
 
    /* Team */
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 28px;
   max-width: 960px;
+  margin: 0 auto;
 }
 .team-card {
   display: flex !important;
@@ -189,6 +191,8 @@
   align-items: center !important;
   text-align: center !important;
   padding: 32px 24px !important;
+    width: 260px;
+  box-sizing: border-box;
 }
 .team-card .team-photo {
   width: 160px !important;
@@ -284,6 +288,16 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    #products .section-head,
+#products .section-head h2,
+#products .section-head p { max-width: none !important; }
+    #farm { padding-bottom: 40px !important; }
+#team { padding-top: 40px !important; }
+#team .section-head,
+#team .section-head h2 { max-width: none !important; }
+    #team { padding-bottom: 40px !important; }
+#news { padding-top: 40px !important; }
+.team-card { min-height: 0 !important; }
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
 </head>
@@ -419,14 +433,14 @@
               <h3>ALGUNO Liquid</h3>
 <p style="font-size:1.4em; font-weight:700; margin-bottom:8px;">Rooted in the sea, guided by science</p>
 <p>Our tested, effective seaweed biostimulant is made to help crops absorb nutrients, cope with stress and grow strong, from our shores to your fields.</p>          </article>
-          <article class="product-card">
-            <div class="product-image powder"></div>
-            <div class="product-content">
-              <span class="product-type">Product format 02</span>
-              <h3>ALGUNO Powder</h3>
-              <p>[]</p>
-            </div>
-          </article>
+         <article class="product-card">
+<div class="product-image powder" style="height:316px; display:flex; align-items:center; justify-content:center; padding:24px 16px; box-sizing:border-box; background:#fff; overflow:hidden;"><img src="IMG/powder.jpeg" alt="ALGUNO Powder" style="max-width:100%; max-height:100%; object-fit:contain;"></div>  <div class="product-content">
+    <span class="product-type">Product format 02</span>
+    <h3>ALGUNO Powder</h3>
+    <p style="font-size:1.4em; font-weight:700; margin-bottom:8px;">From the sea, ready for the field</p>
+    <p>Our seaweed-based product in powder form, made to support healthy, resilient crops, from our shores to your fields.</p>
+  </div>
+</article>
         </div>
       </div>
     </section>
@@ -464,6 +478,18 @@
          <article class="team-card">
   <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/SK.jpeg" alt="Soukaina AL AZZOUZI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
   <div class="team-info"><h3>Soukaina AL AZZOUZI</h3><p>Agri-Food R&D Officer</p><p></p></div>
+</article>
+ <article class="team-card">
+  <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Doha3.jpeg" alt="Doha AMROUCHI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
+  <div class="team-info"><h3>Doha AMROUCHI</h3><p>R&D Officer</p><p></p></div>
+</article>
+ <article class="team-card">
+<div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Noha.jpeg" alt="Nouhayla AFSSER" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>  
+<div class="team-info"><h3>Nouhayla AFSSER</h3><p>Agri-Food R&D Officer</p><p></p></div>
+</article>
+<article class="team-card">
+  <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Kaouthar.jpeg" alt="Kaouthar ALLAOUI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
+  <div class="team-info"><h3>Kaouthar ALLAOUI</h3><p>R&D Officer</p><p></p></div>
 </article>
         </div>
       </div>
