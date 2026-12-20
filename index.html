@@ -298,6 +298,23 @@
     #team { padding-bottom: 40px !important; }
 #news { padding-top: 40px !important; }
 .team-card { min-height: 0 !important; }
+.news-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 20px; }
+
+@media (max-width: 1100px) {
+  .news-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 640px) {
+  .news-grid { grid-template-columns: 1fr !important; }
+}
+.news-card img {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+.news-card { display: flex; flex-direction: column; }
+.news-content { flex: 1; }
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
 </head>
@@ -473,7 +490,7 @@
   </article>
   <article class="team-card">
 <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Talha.png" alt="Mohammed TALHA" style="object-position:50% 0%;"></div>   
- <div class="team-info"><h3>Mohammed TALHA</h3><p>Co-Founder & Administration & Finance</p><p></p></div>
+<div class="team-info"><h3>Mohammed TALHA</h3><p>Co-Founder</p><p>Finance & Administration</p></div>
   </article>
          <article class="team-card">
   <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/SK.jpeg" alt="Soukaina AL AZZOUZI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
@@ -481,43 +498,52 @@
 </article>
  <article class="team-card">
   <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Doha3.jpeg" alt="Doha AMROUCHI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
-  <div class="team-info"><h3>Doha AMROUCHI</h3><p>R&D Officer</p><p></p></div>
+  <div class="team-info"><h3>Doha AMROUCHI</h3><p>R&D Officer, Algae & Blue Carbon</p><p></p></div>
 </article>
  <article class="team-card">
 <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Noha.jpeg" alt="Nouhayla AFSSER" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>  
-<div class="team-info"><h3>Nouhayla AFSSER</h3><p>Agri-Food R&D Officer</p><p></p></div>
+<div class="team-info"><h3>Nouhayla AFSSER</h3><p>R&D Officer, Crop Trials & Soil</p><p></p></div>
 </article>
 <article class="team-card">
   <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Kaouthar.jpeg" alt="Kaouthar ALLAOUI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
-  <div class="team-info"><h3>Kaouthar ALLAOUI</h3><p>R&D Officer</p><p></p></div>
+  <div class="team-info"><h3>Kaouthar ALLAOUI</h3><p>R&D Officer, Aquaculture</p><p></p></div>
 </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="news">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">News & insights</span>
-          <h2>What we're working on.</h2>
-          <p>Updates from our projects, events, partnerships and activities.</p>
-        </div>
-        <div class="news-grid">
-          <article class="news-card">
-            <img src="IMG/EVENT1.png" alt="ALGUNO cleanliness and awareness event" style="display:block; width:100%; height:230px; object-fit:cover;">
-            <div class="news-content"><small>10 DEC 2022</small><h3>CLEANLINESS EVENT AND AWARENESS PROGRAM</h3><p>A new milestone for the project, marked by winning First Prize for Best Project at the third edition of the national start-up competition INNOV DAY'S 3.0, organised in Rabat by Valbiom Maroc Cluster in partnership with Morocco's Ministry of Industry and Trade.</p></div>
-          </article>
-          <article class="news-card">
-                        <img src="IMG/EVENT2.png" alt="Winner of the Gold Patent Award for Best Patentable Project" style="display:block; width:100%; height:230px; object-fit:cover;">
-            <div class="news-content"><small>14 MAY 2023</small><h3>Winner of the Gold Patent Award for Best Patentable Project</h3><p>ALGUNO was recognised among the leading innovative projects at the Gold Patent Competition, organised by Valbiom Maroc Cluster as part of the 6th National Workshop on Biomass and Waste in Nador, with the participation of Morocco's Ministry of Industry and Trade. The recognition highlighted ALGUNO's innovative approach to seaweed cultivation and valorisation in the Marchica Lagoon.</p></div>
-          </article>
-          <article class="news-card">
-                        <img src="IMG/EVENT3.png" alt="Exhibited at the 7th Edition of Green Week in NadorWinner of the Gold Patent Award for Best Patentable Project" style="display:block; width:100%; height:230px; object-fit:cover;">
-            <div class="news-content"><small>28 JULY 2023</small><h3>Exhibited at the 7th Edition of Green Week in Nador</h3><p>ALGUNO showcased its seaweed-based agricultural solutions at the 7th Edition of Green Week in Nador, highlighting the potential of marine algae valorisation to support soil health, improve agricultural practices and promote sustainable farming.ALGUNO was recognised among the leading innovative projects at the Gold Patent Competition, organised by Valbiom Maroc Cluster as part of the 6th National Workshop on Biomass and Waste in Nador, with the participation of Morocco's Ministry of Industry and Trade.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
+   <section class="section" id="news">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">NEWS</span>
+      <h2>Milestones along the way.</h2>
+      <p>Awards and key moments in ALGUNO's journey.</p>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card">
+        <img src="IMG/G.jpeg" alt="PLACEHOLDER what the photo shows">
+        <div class="news-content"><small>20 SEP 2026</small><h3>AGYLE 2026 in Berlin</h3><p>ALGUNO took part in AGYLE 2026 in Berlin, a week of exchanges with young leaders from Africa and Germany. We returned with new perspectives, new connections and renewed motivation to turn conversations into action.</p></div>
+      </article>
+
+      <article class="news-card">
+        <img src="IMG/TPz.jpeg" alt="PLACEHOLDER what the photo shows">
+        <div class="news-content"><small>09 DEC 2025</small><h3>Prince Talal International Prize for Human Development</h3><p>ALGUNO received the AGFUND Prince Talal International Prize for Human Development from Queen Sofia of Spain and Prince Abdulaziz bin Talal Al Saud. The prize recognises our work for SDG 14, Life Below Water, bringing local communities into a circular, environmentally friendly blue economy.</p></div>
+      </article>
+
+      <article class="news-card">
+        <img src="IMG/Total.png" alt="PLACEHOLDER what the photo shows">
+        <div class="news-content"><small>08 JULY 2025</small><h3>Best Entrepreneur of 2024</h3><p>ALGUNO's CEO, Abdelilah HAMADA, was awarded and recognised as Best Entrepreneur of 2024 by TotalEnergies. This recognition motivates the whole team to give its very best in advancing the startup.</p></div>
+      </article>
+
+      <article class="news-card">
+        <img src="IMG/T2.png" alt="PLACEHOLDER what the photo shows">
+        <div class="news-content"><small>02 NOV 2024</small><h3>Innov'Up Award for ALGUNO</h3><p>ALGUNO won the Innov'Up award at the Startupper of the Year Challenge, organised by TotalEnergies Morocco.</p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
 <section id="partners" style="padding:72px 20px; background:#ffff;">
   <div style="max-width:1040px; margin:auto; text-align:center;">
     <p style="font-size:.8rem; font-weight:800; letter-spacing:.15em; color:#0f766e; text-transform:uppercase; margin-bottom:10px;">Our partners</p>
