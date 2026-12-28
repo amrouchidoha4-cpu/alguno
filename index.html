@@ -315,8 +315,64 @@
 }
 .news-card { display: flex; flex-direction: column; }
 .news-content { flex: 1; }
+/* Light header so the logo is visible without a frame */
+.site-header {
+  background: #f6f3ea !important;
+  border-bottom: 1px solid #e2dccb !important;
+  box-shadow: 0 2px 14px rgba(15, 61, 54, .06) !important;
+}
+.site-header .nav-links a,
+.nav-links a { color: #0f3d36 !important; }
+.site-header .nav-links a:hover,
+.nav-links a:hover { color: #1b7f6b !important; }
+.brand img {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  mix-blend-mode: multiply;
+}
+/* Floating social bar */
+.social-float {
+  position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 50;
+  display: flex; flex-direction: column; gap: 7px; padding: 6px;
+  background: rgba(255,255,255,.92); border-radius: 0 12px 12px 0;
+  box-shadow: 0 3px 14px rgba(0,0,0,.2);
+}
+.social-float a {
+  width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+  background: #0f3d36; color: #fff; font-size: 17px; border-radius: 7px; text-decoration: none;
+  transition: background .2s;
+}
+.social-float a:hover { background: #1b7f6b; }
+@media (max-width: 1000px) { .social-float { display: none; } }
+/* Hero background video */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -2;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(5,50,46,.85) 0%, rgba(5,50,46,.55) 55%, rgba(5,50,46,.35) 100%);
+}
+@media (max-width: 700px) { .hero-video { display: none; } }
+@media (max-width: 900px) {
+  .hero-visual { min-height: 0 !important; }
+  .hero-visual .visual-tag { position: static !important; display: inline-block; margin-top: 16px; }
+}
+/* Hero: one column, title on one line */
+.hero-inner { grid-template-columns: 1fr !important; }
+.hero-copy, .hero-copy p { max-width: none !important; }
+.hero h1 { font-size: clamp(2rem, 4.2vw, 3.8rem) !important; white-space: nowrap; }
+@media (max-width: 900px) {
+  .hero h1 { white-space: normal; font-size: clamp(2rem, 8vw, 3rem) !important; }
+}
+.hero-actions { align-items: center !important; margin-top: 32px; }
+.hero-note { margin-top: 48px; }
+@media (min-width: 1000px) { .hero-inner { padding-left: 90px !important; } }
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
   <!--
@@ -327,8 +383,7 @@
   -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-<a class="brand" href="#home" aria-label="ALGUNO home"><img src="IMG/logover.jpg" alt="ALGUNO logo" style="display:block; width:150px; height:56px; object-fit:contain; background:#fff; border-radius:10px;"></a>      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-      <ul class="nav-links">
+<a class="brand" href="#home" aria-label="ALGUNO home"><img src="IMG/logover.jpg" alt="ALGUNO logo" style="display:block; height:72px; width:auto;"></a>      <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#science">Our approach</a></li>
         <li><a href="#why-seaweed">Why seaweed?</a></li>
@@ -340,26 +395,28 @@
       </ul>
     </nav>
   </header>
-
+<div class="social-float" aria-label="Social media">
+  <a href="https://www.facebook.com/p/Alguno-100049126463758/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+  <a href="https://www.instagram.com/alguno2023/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+  <a href="https://www.linkedin.com/company/alg-uno/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+  <a href="https://www.youtube.com/@ALGUNOmaroc" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+</div>
   <main id="home">
     <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+  <source src="IMG/hero.mp4" type="video/mp4">
+</video>
+<div class="hero-overlay"></div>
       <div class="container hero-inner">
-        <div class="hero-copy">
-          <span class="eyebrow">Marine biotechnology · Nador, Morocco</span>
-          <h1>From the sea, <span>for a greener</span> future.</h1>
-          <p>ALGUNO is a Moroccan startup exploring the potential of marine algae to develop solutions for more sustainable agriculture.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#about">Discover ALGUNO <span class="arrow">↗</span></a>
-            <a class="btn btn-outline" href="#products">Explore our products</a>
-          </div>
-          <div class="hero-note"><span></span> Turning local marine resources into agricultural innovation</div>
-        </div>
-       <div class="hero-visual" aria-label="Seaweed from the Marchica lagoon" style="position:relative; min-height:540px;">
-  <div class="visual-main" style="position:absolute; inset:0; overflow:hidden; border-radius:300px 300px 28px 28px;">
-    <img src="IMG/AQ.gif" alt="Red seaweed from the Marchica lagoon" style="display:block; width:100%; height:100%; object-fit:cover;">
+       <div class="hero-copy">
+  <span class="eyebrow">Marine biotechnology · Nador, Morocco</span>
+  <h1>From the sea, <span>for a greener</span> future.</h1>
+  <p>ALGUNO is a Moroccan startup exploring the potential of marine algae to develop solutions for more sustainable agriculture.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#products">Explore our products <span class="arrow">↗</span></a>
   </div>
-  <div class="visual-tag" style="z-index:2;"><small>OUR FOCUS</small>Seaweed-based solutions</div>
-  <div class="visual-orbit"></div>
+  <div class="hero-note"><span></span> Turning local marine resources into agricultural innovation</div>
+</div>
 </div>
       </div>
     </section>
@@ -596,7 +653,7 @@
     <p style="font-size:.8rem; font-weight:800; letter-spacing:.15em; color:#0f766e; text-transform:uppercase; margin-bottom:10px;">Our partners</p>
     <div style="display:flex; flex-wrap:wrap; gap:48px; align-items:center; justify-content:center;">
 <img src="IMG/ANDA.jpeg" alt="ANDA, National Agency for the Development of Aquaculture" style="height:100px; width:auto; max-width:100%; object-fit:contain;">     
- <img src="IMG/Agfund-Logo.png" alt="AGFUND" style="height:100px; width:auto; max-width:150%; object-fit:contain;">
+ <img src="IMG/AGFUND_Logo_Formal_Vertical_Color.png" alt="AGFUND" style="height:150px; width:auto; max-width:100%; object-fit:contain;">
       <img src="IMG/Prince-Talal-Prize-logo.png" alt="Prince Talal Prize" style="height:120px; width:auto; max-width:100%; object-fit:contain;">
 
     </div>
