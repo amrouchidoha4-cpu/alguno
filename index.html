@@ -405,6 +405,9 @@ button.menu-toggle {
   }
   #science h2 { font-size: clamp(1.7rem, 6.5vw, 2.4rem) !important; }
 }
+.btn-order { display:inline-flex; align-items:center; gap:10px; margin-top:20px; padding:13px 22px; background:#0f3d36; color:#fff !important; border-radius:999px; font-weight:700; text-decoration:none; transition:background .2s, transform .2s; }
+.btn-order:hover { background:#1b7f6b; transform:translateY(-1px); }
+.btn-order i { font-size:1.15rem; }
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -536,72 +539,67 @@ button.menu-toggle {
 
   </div>
 </section>
-    <section class="section products" id="products">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our products</span>
-          <h2>Seaweed-based formulations for agricultural use.</h2>
-          <p>ALGUNO is developing liquid and powder products based on red seaweed.</p>
+   <section class="section products" id="products">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our products</span>
+      <h2>Seaweed-based formulations for agricultural use.</h2>
+      <p>ALGUNO is developing liquid and powder products based on red seaweed.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- PRODUCT 01 -->
+      <article class="product-card">
+
+        <div class="product-image" style="height:316px; display:flex; align-items:center; justify-content:center; padding:24px 16px; box-sizing:border-box; background:#fff; overflow:hidden;">
+          <img src="./IMG/ALGUNO-liquid.png" alt="ALGUNO liquid biostimulant" style="max-width:100%; max-height:100%; object-fit:contain;">
         </div>
-       
-<div class="product-grid">
 
-  <!-- PRODUCT 01 -->
-  <article class="product-card">
+        <div class="product-content">
+          <span class="product-type">Product format 01</span>
+          <h3>ALGUNO Liquid</h3>
 
-    <div class="product-image" style="height:316px; display:flex; align-items:center; justify-content:center; padding:24px 16px; box-sizing:border-box; background:#fff; overflow:hidden;">
-      <img
-        src="./IMG/ALGUNO-liquid.png"
-        alt="ALGUNO liquid biostimulant"
-        style="max-width:100%; max-height:100%; object-fit:contain;"
-      >
+          <p style="font-size:1.4em; font-weight:700; margin-bottom:8px;">
+            Rooted in the sea, guided by science
+          </p>
+
+          <p>
+            Our tested, effective seaweed biostimulant is made to help crops absorb nutrients, cope with stress and grow strong, from our shores to your fields.
+          </p>
+
+          <a class="btn-order" href="https://wa.me/212652836300?text=Hello%20ALGUNO%2C%20I%20would%20like%20to%20order%20ALGUNO%20Liquid.%20Could%20you%20please%20send%20me%20the%20details%3F" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Order </a>
+        </div>
+
+      </article>
+
+      <!-- PRODUCT 02 -->
+      <article class="product-card">
+
+        <div class="product-image powder" style="height:316px; display:flex; align-items:center; justify-content:center; padding:24px 16px; box-sizing:border-box; background:#fff; overflow:hidden;">
+          <img src="./IMG/ALGUNO-powder.png" alt="ALGUNO Powder" style="max-width:100%; max-height:100%; object-fit:contain;">
+        </div>
+
+        <div class="product-content">
+          <span class="product-type">Product format 02</span>
+          <h3>ALGUNO Powder</h3>
+
+          <p style="font-size:1.4em; font-weight:700; margin-bottom:8px;">
+            From the sea, ready for the field
+          </p>
+
+          <p>
+            Our seaweed-based product in powder form, made to support healthy, resilient crops, from our shores to your fields.
+          </p>
+
+          <a class="btn-order" href="https://wa.me/212652836300?text=Hello%20ALGUNO%2C%20I%20would%20like%20to%20order%20ALGUNO%20Powder.%20Could%20you%20please%20send%20me%20the%20details%3F" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Order </a>
+        </div>
+
+      </article>
+
     </div>
-
-    <div class="product-content">
-      <span class="product-type">Product format 01</span>
-      <h3>ALGUNO Liquid</h3>
-
-      <p style="font-size:1.4em; font-weight:700; margin-bottom:8px;">
-        Rooted in the sea, guided by science
-      </p>
-
-      <p>
-        Our tested, effective seaweed biostimulant is made to help crops absorb nutrients, cope with stress and grow strong, from our shores to your fields.
-      </p>
-    </div>
-
-  </article>
-
-  <!-- PRODUCT 02 -->
-  <article class="product-card">
-
-    <div class="product-image powder" style="height:316px; display:flex; align-items:center; justify-content:center; padding:24px 16px; box-sizing:border-box; background:#fff; overflow:hidden;">
-      <img
-        src="./IMG/ALGUNO-powder.png"
-        alt="ALGUNO Powder"
-        style="max-width:100%; max-height:100%; object-fit:contain;"
-      >
-    </div>
-
-    <div class="product-content">
-      <span class="product-type">Product format 02</span>
-      <h3>ALGUNO Powder</h3>
-
-      <p style="font-size:1.4em; font-weight:700; margin-bottom:8px;">
-        From the sea, ready for the field
-      </p>
-
-      <p>
-        Our seaweed-based product in powder form, made to support healthy, resilient crops, from our shores to your fields.
-      </p>
-    </div>
-
-  </article>
-
-</div>
-</div>
+  </div>
 </section>
-
 
     <section class="section" id="farm">
       <div class="container farm-grid">
