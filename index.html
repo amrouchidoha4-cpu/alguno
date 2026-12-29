@@ -355,7 +355,6 @@
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(5,50,46,.85) 0%, rgba(5,50,46,.55) 55%, rgba(5,50,46,.35) 100%);
 }
-@media (max-width: 700px) { .hero-video { display: none; } }
 @media (max-width: 900px) {
   .hero-visual { min-height: 0 !important; }
   .hero-visual .visual-tag { position: static !important; display: inline-block; margin-top: 16px; }
@@ -374,6 +373,19 @@
 html, body { overflow-x: hidden; width: 100%; max-width: 100%; }
 section, .hero, footer { overflow-x: clip; }
 img, video, iframe { max-width: 100%; }
+/* Scroll arrows */
+.scroll-btns { position: fixed; right: 18px; bottom: 22px; z-index: 60; display: flex; flex-direction: column; gap: 10px; }
+.scroll-btn {
+  width: 42px; height: 42px; border: 0; border-radius: 50%;
+  background: #0f3d36; color: #fff; font-size: 16px;
+  display: none; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 3px 12px rgba(0,0,0,.25); transition: background .2s;
+}
+.scroll-btn:hover { background: #1b7f6b; }
+/* Mobile menu on the light header */
+.menu-toggle { color: #0f3d36 !important; border-color: rgba(15,61,54,.35) !important; background: transparent !important; }
+.nav-links.open { background: #f6f3ea !important; border: 1px solid #e2dccb; }
+.nav-links.open a { color: #0f3d36 !important; }
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -718,5 +730,31 @@ img, video, iframe { max-width: 100%; }
     });
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Scroll arrows: paste here -->
+  <div class="scroll-btns">
+    <button id="toTop" class="scroll-btn" aria-label="Back to top" title="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+    <button id="toBottom" class="scroll-btn" aria-label="Go to the bottom" title="Go to the bottom"><i class="fa-solid fa-chevron-down"></i></button>
+  </div>
+  <script>
+  (function () {
+    var up = document.getElementById('toTop'), down = document.getElementById('toBottom');
+    function update() {
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      up.style.display = y > 300 ? 'flex' : 'none';
+      down.style.display = y < max - 300 ? 'flex' : 'none';
+    }
+    up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    down.addEventListener('click', function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+</body>
+</html>
 </body>
 </html>
