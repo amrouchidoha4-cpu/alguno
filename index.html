@@ -408,6 +408,11 @@ button.menu-toggle {
 .btn-order { display:inline-flex; align-items:center; gap:10px; margin-top:20px; padding:13px 22px; background:#0f3d36; color:#fff !important; border-radius:999px; font-weight:700; text-decoration:none; transition:background .2s, transform .2s; }
 .btn-order:hover { background:#1b7f6b; transform:translateY(-1px); }
 .btn-order i { font-size:1.15rem; }
+.email-btn { position:relative; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; margin-top:12px; border:1px solid rgba(15,61,54,.3); border-radius:50%; background:#fff; color:#0f3d36; font-size:1rem; cursor:pointer; transition:background .2s, color .2s, transform .2s; }
+.email-btn:hover { background:#0f3d36; color:#fff; transform:translateY(-1px); }
+.email-msg { position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); white-space:nowrap; background:#0f3d36; color:#fff; font-size:.75rem; font-weight:600; padding:5px 10px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .2s; }
+.email-msg.show { opacity:1; }
+c:\Users\Administrateur\AppData\Local\Packages\MicrosoftWindows.Client.Core_cw5n1h2txyewy\TempState\ScreenClip\{3CECBB48-9C03-4B70-A19B-9DD649E659EB}.png
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -616,40 +621,81 @@ button.menu-toggle {
     </section>
 
     <section class="section team" id="team">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">The people behind ALGUNO</span>
-          <h2>A team building new possibilities.</h2>
-          <p></p>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The people behind ALGUNO</span>
+      <h2>A team building new possibilities.</h2>
+      <p></p>
+    </div>
+    <div class="team-grid">
+
+      <article class="team-card">
+        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/hamada.jpeg" alt="Abdelilah HAMADA" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
+        <div class="team-info">
+          <h3>Abdelilah HAMADA</h3>
+          <p>Co-Founder & Project Manager</p>
+          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Abdelilah HAMADA"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
-        <div class="team-grid">
-  <article class="team-card">
-    <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/hamada.jpeg" alt="Abdelilah HAMADA" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
-    <div class="team-info"><h3>Abdelilah HAMADA</h3><p>Co-Founder & Project Manager</p><p></p></div>
-  </article>
-  <article class="team-card">
-<div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Talha.png" alt="Mohammed TALHA" style="object-position:50% 0%;"></div>   
-<div class="team-info"><h3>Mohammed TALHA</h3><p>Co-Founder</p><p>Finance & Administration</p></div>
-  </article>
-         <article class="team-card">
-  <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/SK.jpeg" alt="Soukaina AL AZZOUZI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
-  <div class="team-info"><h3>Soukaina AL AZZOUZI</h3><p>Agri-Food R&D Officer</p><p></p></div>
-</article>
- <article class="team-card">
-  <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Doha3.jpeg" alt="Doha AMROUCHI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
-  <div class="team-info"><h3>Doha AMROUCHI</h3><p>R&D Officer, Algae & Blue Carbon</p><p></p></div>
-</article>
- <article class="team-card">
-<div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Noha.jpeg" alt="Nouhayla AFSSER" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>  
-<div class="team-info"><h3>Nouhayla AFSSER</h3><p>R&D Officer, Crop Trials & Soil</p><p></p></div>
-</article>
-<article class="team-card">
-  <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Kaouthar.jpeg" alt="Kaouthar ALLAOUI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
-  <div class="team-info"><h3>Kaouthar ALLAOUI</h3><p>R&D Officer, Aquaculture</p><p></p></div>
-</article>
+      </article>
+
+      <article class="team-card">
+        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Talha.png" alt="Mohammed TALHA" style="object-position:50% 0%;"></div>
+        <div class="team-info">
+          <h3>Mohammed TALHA</h3>
+          <p>Co-Founder</p>
+          <p>Finance & Administration</p>
+          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Mohammed TALHA"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
-      </div>
-    </section>
+      </article>
+
+      <article class="team-card">
+        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/SK.jpeg" alt="Soukaina AL AZZOUZI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
+        <div class="team-info">
+          <h3>Soukaina AL AZZOUZI</h3>
+          <p>Agri-Food R&D Officer</p>
+          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Soukaina AL AZZOUZI"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Doha3.jpeg" alt="Doha AMROUCHI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
+        <div class="team-info">
+          <h3>Doha AMROUCHI</h3>
+          <p>R&D Officer, Algae & Blue Carbon</p>
+          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Doha AMROUCHI"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Noha.jpeg" alt="Nouhayla AFSSER" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
+        <div class="team-info">
+          <h3>Nouhayla AFSSER</h3>
+          <p>R&D Officer, Crop Trials & Soil</p>
+          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Nouhayla AFSSER"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Kaouthar.jpeg" alt="Kaouthar ALLAOUI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
+        <div class="team-info">
+          <h3>Kaouthar ALLAOUI</h3>
+          <p>R&D Officer, Aquaculture</p>
+          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Kaouthar ALLAOUI"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/safae.jpeg" alt="Safae HMIDATTE" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
+        <div class="team-info">
+          <h3>Safae HMIDATTE</h3>
+          <p>R&D Officer, Sustainable Agriculture & Bio-resources</p>
+          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Safae HMIDATTE"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
 
    <section class="section" id="news">
   <div class="container">
@@ -728,6 +774,27 @@ button.menu-toggle {
       <span>· Nador, Morocco</span>
     </div>
     </footer>
+    <div id="chatbot">
+  <button id="chat-toggle" aria-label="Open ALGUNO Assistant"><i class="fa-regular fa-comment-dots"></i></button>
+
+  <div id="chat-window" aria-live="polite">
+    <div class="chat-head">
+      <div><strong>ALGUNO Assistant</strong><small>Free · Ask us anything</small></div>
+      <button id="chat-close" aria-label="Close chat">✕</button>
+    </div>
+    <div id="chat-body"></div>
+    <div id="chat-options"></div>
+
+    <form id="chat-form" hidden>
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email" required>
+      <textarea name="message" rows="3" placeholder="Your message" required></textarea>
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <button type="submit" class="chat-send">Send message</button>
+      <button type="button" id="chat-back" class="chat-link">← Back to questions</button>
+    </form>
+  </div>
+</div>
    <script>
     // Mobile navigation
     const menuButton = document.querySelector(".menu-toggle");
@@ -771,5 +838,100 @@ button.menu-toggle {
     update();
   })();
   </script>
+  <script>
+document.querySelectorAll(".email-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var email = (btn.dataset.email || "").trim();
+    var msg = btn.querySelector(".email-msg");
+    function show(text) {
+      msg.textContent = text;
+      msg.classList.add("show");
+      setTimeout(function () { msg.classList.remove("show"); }, 1800);
+    }
+    if (!email) { show("Email coming soon"); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () { show("Copied: " + email); }, function () { show(email); });
+    } else {
+      show(email);
+    }
+  });
+});
+</script>
+<script>
+(function () {
+  var ACCESS_KEY = "461d20fa-53a9-4d7f-b27f-45ab1af36156";
+
+  var FAQ = [
+    { q: "What is ALGUNO?",
+      a: "ALGUNO is a Moroccan startup founded in 2018 in Nador. We develop seaweed-based biostimulants and biofertilisers for more sustainable agriculture, and we are building our own seaweed farm in the Marchica lagoon." },
+    { q: "What products do you offer?",
+      a: "We offer two formats based on red seaweed: ALGUNO Liquid and ALGUNO Powder. You can order either one on WhatsApp from the Products section." },
+    { q: "What are the benefits of your products?",
+      a: "Our seaweed-based products are made to help crops absorb nutrients, cope with stress and grow strong, while supporting more sustainable farming." },
+    { q: "Where are you located?",
+      a: "We are based in Nador, Morocco, and our farm is in the Marchica lagoon. You can see the map in the Contact section." }
+  ];
+  var TEAM_Q = "I want to speak to a team member";
+  var TEAM_A = "Please leave us a message using the contact form below or email us at contact@alguno-maroc.com. Our team will get back to you.";
+
+  var toggle = document.getElementById("chat-toggle");
+  var win = document.getElementById("chat-window");
+  var body = document.getElementById("chat-body");
+  var opts = document.getElementById("chat-options");
+  var form = document.getElementById("chat-form");
+  var started = false;
+
+  function add(text, who) {
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+  }
+  function showOptions() {
+    opts.innerHTML = "";
+    FAQ.forEach(function (item) {
+      var b = document.createElement("button");
+      b.className = "chat-opt"; b.type = "button"; b.textContent = item.q;
+      b.onclick = function () { add(item.q, "user"); setTimeout(function () { add(item.a, "bot"); }, 300); };
+      opts.appendChild(b);
+    });
+    var t = document.createElement("button");
+    t.className = "chat-opt"; t.type = "button"; t.textContent = TEAM_Q;
+    t.onclick = function () {
+      add(TEAM_Q, "user");
+      setTimeout(function () { add(TEAM_A, "bot"); opts.style.display = "none"; form.hidden = false; body.scrollTop = body.scrollHeight; }, 300);
+    };
+    opts.appendChild(t);
+  }
+  function open() {
+    win.classList.add("open");
+    if (!started) { started = true; add("Welcome to ALGUNO! How can I help you today?", "bot"); showOptions(); }
+  }
+  toggle.onclick = function () { win.classList.contains("open") ? win.classList.remove("open") : open(); };
+  document.getElementById("chat-close").onclick = function () { win.classList.remove("open"); };
+  document.getElementById("chat-back").onclick = function () { form.hidden = true; opts.style.display = "flex"; };
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = form.querySelector(".chat-send");
+    btn.disabled = true; btn.textContent = "Sending...";
+    var data = new FormData(form);
+    data.append("access_key", ACCESS_KEY);
+    data.append("subject", "New message from the ALGUNO website chatbot");
+    data.append("from_name", "ALGUNO website");
+    fetch("https://api.web3forms.com/submit", { method: "POST", body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.success) {
+          form.reset(); form.hidden = true; opts.style.display = "flex";
+          add("Thank you! Your message has been sent. Our team will get back to you soon.", "bot");
+        } else { add("Sorry, something went wrong. Please email us at contact@alguno-maroc.com.", "bot"); }
+      })
+      .catch(function () { add("Sorry, something went wrong. Please email us at contact@alguno-maroc.com.", "bot"); })
+      .finally(function () { btn.disabled = false; btn.textContent = "Send message"; });
+  });
+})();
+</script>
 </body>
 </html>
