@@ -396,6 +396,15 @@ button.menu-toggle {
 }
 .nav-links.open { background: #f6f3ea !important; border: 1px solid #e2dccb; }
 .nav-links.open a { color: #0f3d36 !important; }
+/* Approach section: allow wrapping on phones and tablets */
+@media (max-width: 900px) {
+  #science h2,
+  #science p {
+    white-space: normal !important;
+    max-width: 100% !important;
+  }
+  #science h2 { font-size: clamp(1.7rem, 6.5vw, 2.4rem) !important; }
+}
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -720,32 +729,30 @@ button.menu-toggle {
       <span>© <span id="year"></span> ALGUNO. All rights reserved.</span>
       <span>· Nador, Morocco</span>
     </div>
-  </footer>
-
-  <script>
+    </footer>
+   <script>
     // Mobile navigation
     const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
-    menuButton.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-      menuButton.textContent = isOpen ? "×" : "☰";
-    });
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation menu");
-        menuButton.textContent = "☰";
+    if (menuButton && navLinks) {
+      menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        menuButton.textContent = isOpen ? "×" : "☰";
       });
-    });
+      navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation menu");
+          menuButton.textContent = "☰";
+        });
+      });
+    }
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 
-  <!-- Scroll arrows: paste here -->
   <div class="scroll-btns">
     <button id="toTop" class="scroll-btn" aria-label="Back to top" title="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
     <button id="toBottom" class="scroll-btn" aria-label="Go to the bottom" title="Go to the bottom"><i class="fa-solid fa-chevron-down"></i></button>
@@ -766,7 +773,5 @@ button.menu-toggle {
     update();
   })();
   </script>
-</body>
-</html>
 </body>
 </html>
