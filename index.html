@@ -382,8 +382,18 @@ img, video, iframe { max-width: 100%; }
   cursor: pointer; box-shadow: 0 3px 12px rgba(0,0,0,.25); transition: background .2s;
 }
 .scroll-btn:hover { background: #1b7f6b; }
-/* Mobile menu on the light header */
-.menu-toggle { color: #0f3d36 !important; border-color: rgba(15,61,54,.35) !important; background: transparent !important; }
+/* Mobile menu button on the light header */
+header .menu-toggle,
+.nav .menu-toggle,
+button.menu-toggle {
+  color: #0f3d36 !important;
+  -webkit-text-fill-color: #0f3d36 !important;
+  background: #fff !important;
+  border: 1px solid rgba(15,61,54,.35) !important;
+  border-radius: 10px;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
 .nav-links.open { background: #f6f3ea !important; border: 1px solid #e2dccb; }
 .nav-links.open a { color: #0f3d36 !important; }
   </style>
