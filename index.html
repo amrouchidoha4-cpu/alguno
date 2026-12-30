@@ -434,6 +434,18 @@ button.menu-toggle {
 .chat-send:disabled { opacity:.6; cursor:wait; }
 .chat-link { background:none; border:none; color:#0f3d36; font-size:.8rem; cursor:pointer; text-decoration:underline; }
 .scroll-btns { bottom:96px !important; }
+.lang-switch { display:flex; gap:4px; align-items:center; }
+.lang-switch button { border:1px solid rgba(15,61,54,.3); background:#fff; color:#0f3d36; border-radius:999px; padding:6px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
+.lang-switch button:hover, .lang-switch button.active { background:#0f3d36; color:#fff; }
+@media (max-width:720px){ .lang-switch{order:2; margin-inline-start:auto;} .menu-toggle{order:3;} }
+
+/* Arabic (right-to-left) */
+html[dir="rtl"] body { font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; }
+html[dir="rtl"] * { letter-spacing:0 !important; }
+html[dir="rtl"] .hero-inner { padding-left:0 !important; }
+@media (min-width:1200px){
+  #science .section-head h2, #science .section-head p { white-space:nowrap; }
+}
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -445,22 +457,27 @@ button.menu-toggle {
     Search for "PLACEHOLDER" to find content that needs editing.
     This is a single-file website: HTML, CSS and JavaScript are all included here.
   -->
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-<a class="brand" href="#home" aria-label="ALGUNO home"><img src="IMG/logover.jpg" alt="ALGUNO logo" style="display:block; height:72px; width:auto;"></a>     
-<button class="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">☰</button>
- <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#science">Our approach</a></li>
-        <li><a href="#why-seaweed">Why seaweed?</a></li>
-        <li><a href="#products">Products</a></li>
-        <li><a href="#farm">Our farm</a></li>
-        <li><a href="#team">Team</a></li>
-        <li><a href="#news">News</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+ <header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="ALGUNO home"><img src="IMG/logover.jpg" alt="ALGUNO logo" style="display:block; height:72px; width:auto;"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-label="Open navigation menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#science" data-i18n="nav_approach">Our approach</a></li>
+      <li><a href="#why-seaweed" data-i18n="nav_why">Why seaweed?</a></li>
+      <li><a href="#products" data-i18n="nav_products">Products</a></li>
+      <li><a href="#farm" data-i18n="nav_farm">Our farm</a></li>
+      <li><a href="#team" data-i18n="nav_team">Team</a></li>
+      <li><a href="#news" data-i18n="nav_news">News</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="ar">AR</button>
+    </div>
+  </nav>
+</header>
 <div class="social-float" aria-label="Social media">
   <a href="https://www.facebook.com/p/Alguno-100049126463758/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
   <a href="https://www.instagram.com/alguno2023/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -468,109 +485,104 @@ button.menu-toggle {
   <a href="https://www.youtube.com/@ALGUNOmaroc" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
 </div>
   <main id="home">
-    <section class="hero">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-  <source src="IMG/hero.mp4" type="video/mp4">
-</video>
-<div class="hero-overlay"></div>
-      <div class="container hero-inner">
-       <div class="hero-copy">
-  <span class="eyebrow">Marine biotechnology · Nador, Morocco</span>
-  <h1>From the sea, <span>for a greener</span> future.</h1>
-  <p>ALGUNO is a Moroccan startup exploring the potential of marine algae to develop solutions for more sustainable agriculture.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="#products">Explore our products <span class="arrow">↗</span></a>
-  </div>
-  <div class="hero-note"><span></span> Turning local marine resources into agricultural innovation</div>
-</div>
-</div>
-      </div>
-    </section>
-
-    <div class="intro-strip">
-      <div class="container strip-grid">
-        <div class="strip-item"><strong>Based in Nador, Morocco</strong><span>Rooted in the Mediterranean region</span></div>
-        <div class="strip-item"><strong>Working with red seaweed</strong><span>A marine macroalga with valorisation potential</span></div>
-        <div class="strip-item"><strong>Established in 2018</strong><span>Developing algae-based agricultural solutions</span></div>
-      </div>
+   <section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="IMG/hero.mp4" type="video/mp4"></video>
+  <div class="hero-overlay"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero_eyebrow">Marine biotechnology · Nador, Morocco</span>
+      <h1 data-i18n="hero_title">From the sea, <span>for a greener</span> future.</h1>
+      <p data-i18n="hero_text">ALGUNO is a Moroccan startup exploring the potential of marine algae to develop solutions for more sustainable agriculture.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#products" data-i18n="hero_btn">Explore our products <span class="arrow">↗</span></a></div>
+      <div class="hero-note" data-i18n="hero_note"><span></span> Turning local marine resources into agricultural innovation</div>
     </div>
+  </div>
+</section>
 
-   <section class="section" id="about">
+   <div class="intro-strip">
+  <div class="container strip-grid">
+    <div class="strip-item"><strong data-i18n="strip1_t">Based in Nador, Morocco</strong><span data-i18n="strip1_s">Rooted in the Mediterranean region</span></div>
+    <div class="strip-item"><strong data-i18n="strip2_t">Working with red seaweed</strong><span data-i18n="strip2_s">A marine macroalga with valorisation potential</span></div>
+    <div class="strip-item"><strong data-i18n="strip3_t">Established in 2018</strong><span data-i18n="strip3_s">Developing algae-based agricultural solutions</span></div>
+  </div>
+</div>
+
+<section class="section" id="about">
   <div class="container about-grid">
     <div style="align-self:center; border-radius:28px; overflow:hidden; box-shadow:0 20px 50px rgba(7,59,56,.18);">
-      <img src="IMG/label.jpeg" alt="ALGUNO and the Marchica lagoon"
-           style="display:block; width:100%; height:auto;">
+      <img src="IMG/label.jpeg" alt="ALGUNO and the Marchica lagoon" data-i18n-alt="about_alt" style="display:block; width:100%; height:auto;">
     </div>
 
     <div class="about-copy">
-      <span class="eyebrow">Who we are</span>
-      <h2>Local marine resources. New possibilities for agriculture.</h2>
-          <p>Founded in 2018 and based in Nador, Morocco, ALGUNO works on the valorisation of marine algae for agricultural applications.</p>
-          <p></p>
-          <p></p>
-                    <a class="text-link" href="#contact">Get to know us <span class="arrow">→</span></a>
-        </div>
-      </div>
+      <span class="eyebrow" data-i18n="about_eyebrow">Who we are</span>
+      <h2 data-i18n="about_title">Local marine resources. New possibilities for agriculture.</h2>
+      <p data-i18n="about_p1">Founded in 2018 and based in Nador, Morocco, ALGUNO works on the valorisation of marine algae for agricultural applications.</p>
+      <p></p>
+      <p></p>
+      <a class="text-link" href="#contact" data-i18n="about_link">Get to know us <span class="arrow">→</span></a>
+    </div>
+  </div>
 
-      <div class="container" style="margin-top:40px; text-align:center;">
-        <h3 style="margin:0 0 18px; font-size:1.8rem; color:#0f3d36;">Our story</h3>
-        <div style="position:relative; width:100%; max-width:800px; margin:0 auto; aspect-ratio:16/9; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.15);">
-<iframe src="https://www.youtube.com/embed/agIzNSs6yww" title="ALGUNO story" style="position:absolute; inset:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>        </div>
-      </div>
-    </section>
+  <div class="container" style="margin-top:40px; text-align:center;">
+    <h3 data-i18n="story_title" style="margin:0 0 18px; font-size:1.8rem; color:#0f3d36;">Our story</h3>
+    <div style="position:relative; width:100%; max-width:800px; margin:0 auto; aspect-ratio:16/9; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.15);">
+      <iframe src="https://www.youtube.com/embed/agIzNSs6yww" title="ALGUNO story" style="position:absolute; inset:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
 
-    <section class="section focus" id="science">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our approach</span>
-          <h2 style="max-width:none; white-space:nowrap; font-size:clamp(1.6rem, 3.2vw, 2.8rem);">Connecting marine resources with agricultural needs.</h2>
-<p style="max-width:none; white-space:nowrap;">ALGUNO transforms marine algae into innovative agricultural solutions, from valorisation to product development.</p>
-        </div>
-        <div class="focus-grid">
-          <article class="focus-card">
-            <span class="focus-number">01 / MARINE RESOURCE</span>
-            <h3>Algae valorisation</h3>
-            <p>We focus on red seaweed, a marine macroalga, as a natural resource for agricultural innovation.</p>
-          </article>
-          <article class="focus-card">
-            <span class="focus-number">02 / DEVELOPMENT</span>
-            <h3>Product innovation</h3>
-            <p>We develop algae-based biostimulants through processing and formulation into liquid and powder products.</p>
-          </article>
-          <article class="focus-card">
-            <span class="focus-number">03 / AGRICULTURE</span>
-            <h3>Practical applications</h3>
-            <p>Our products are designed to support crop growth, improve plant performance and promote more sustainable agricultural practices.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+   <section class="section focus" id="science">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="sci_eyebrow">Our approach</span>
+      <h2 data-i18n="sci_title" style="max-width:none; font-size:clamp(1.6rem, 3.2vw, 2.8rem);">Connecting marine resources with agricultural needs.</h2>
+      <p data-i18n="sci_text" style="max-width:none;">ALGUNO transforms marine algae into innovative agricultural solutions, from valorisation to product development.</p>
+    </div>
+    <div class="focus-grid">
+      <article class="focus-card">
+        <span class="focus-number" data-i18n="sci1_n">01 / MARINE RESOURCE</span>
+        <h3 data-i18n="sci1_t">Algae valorisation</h3>
+        <p data-i18n="sci1_p">We focus on red seaweed, a marine macroalga, as a natural resource for agricultural innovation.</p>
+      </article>
+      <article class="focus-card">
+        <span class="focus-number" data-i18n="sci2_n">02 / DEVELOPMENT</span>
+        <h3 data-i18n="sci2_t">Product innovation</h3>
+        <p data-i18n="sci2_p">We develop algae-based biostimulants through processing and formulation into liquid and powder products.</p>
+      </article>
+      <article class="focus-card">
+        <span class="focus-number" data-i18n="sci3_n">03 / AGRICULTURE</span>
+        <h3 data-i18n="sci3_t">Practical applications</h3>
+        <p data-i18n="sci3_p">Our products are designed to support crop growth, improve plant performance and promote more sustainable agricultural practices.</p>
+      </article>
+    </div>
+  </div>
+</section>
 <section id="why-seaweed" style="padding:72px 20px; background:#eee9dc;">
   <div style="max-width:1040px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:48px; align-items:center;">
 
     <div>
-      <p style="font-size:.8rem; font-weight:800; letter-spacing:.15em; color:#0f766e; text-transform:uppercase; margin-bottom:10px;">Why seaweed?</p>
-      <h2 style="font-size:clamp(1.6rem,4vw,2.3rem); color:#17302e; line-height:1.2; margin-bottom:18px;">A plant of the sea, with benefits on land.</h2>
+      <p data-i18n="why_eyebrow" style="font-size:.8rem; font-weight:800; letter-spacing:.15em; color:#0f766e; text-transform:uppercase; margin-bottom:10px;">Why seaweed?</p>
+      <h2 data-i18n="why_title" style="font-size:clamp(1.6rem,4vw,2.3rem); color:#17302e; line-height:1.2; margin-bottom:18px;">A plant of the sea, with benefits on land.</h2>
 
-      <p style="color:#4a5f5c; line-height:1.7; margin-bottom:14px;"><strong style="color:#17302e;">A natural resource:</strong> Seaweed grows without farmland, fresh water or added fertiliser, and it is rich in bioactive compounds such as polysaccharides and minerals.</p>
+      <p style="color:#4a5f5c; line-height:1.7; margin-bottom:14px;"><strong data-i18n="why1_h" style="color:#17302e;">A natural resource:</strong> <span data-i18n="why1_p">Seaweed grows without farmland, fresh water or added fertiliser, and it is rich in bioactive compounds such as polysaccharides and minerals.</span></p>
 
-      <p style="color:#4a5f5c; line-height:1.7; margin-bottom:14px;"><strong style="color:#17302e;">Good for crops:</strong> Research shows that seaweed extracts can help plants absorb nutrients, cope with stresses such as drought and salinity, and strengthen their natural defences. Our own trials showed our biostimulant to be effective.</p>
+      <p style="color:#4a5f5c; line-height:1.7; margin-bottom:14px;"><strong data-i18n="why2_h" style="color:#17302e;">Good for crops:</strong> <span data-i18n="why2_p">Research shows that seaweed extracts can help plants absorb nutrients, cope with stresses such as drought and salinity, and strengthen their natural defences. Our own trials showed our biostimulant to be effective.</span></p>
 
-      <p style="color:#4a5f5c; line-height:1.7;"><strong style="color:#17302e;">Blue Carbon:</strong> As it grows, seaweed absorbs carbon dioxide through photosynthesis. By farming it in the lagoon, we turn this growth into a useful resource for agriculture.</p>
+      <p style="color:#4a5f5c; line-height:1.7;"><strong data-i18n="why3_h" style="color:#17302e;">Blue Carbon:</strong> <span data-i18n="why3_p">As it grows, seaweed absorbs carbon dioxide through photosynthesis. By farming it in the lagoon, we turn this growth into a useful resource for agriculture.</span></p>
     </div>
 
     <div>
-      <img src="IMG/why3.png" alt="Gracilaria gracilis, red seaweed" style="display:block; width:100%; height:420px; object-fit:cover; border-radius:24px; box-shadow:0 20px 50px rgba(7,59,56,.18);">
+      <img src="IMG/why3.png" alt="Red seaweed" data-i18n-alt="why_alt" style="display:block; width:100%; height:420px; object-fit:cover; border-radius:24px; box-shadow:0 20px 50px rgba(7,59,56,.18);">
     </div>
 
   </div>
 </section>
-   <section class="section products" id="products">
+  <section class="section products" id="products">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Our products</span>
-      <h2>Seaweed-based formulations for agricultural use.</h2>
-      <p>ALGUNO is developing liquid and powder products based on red seaweed.</p>
+      <span class="eyebrow" data-i18n="prod_eyebrow">Our products</span>
+      <h2 data-i18n="prod_title">Seaweed-based formulations for agricultural use.</h2>
+      <p data-i18n="prod_text">ALGUNO is developing liquid and powder products based on red seaweed.</p>
     </div>
 
     <div class="product-grid">
@@ -579,22 +591,18 @@ button.menu-toggle {
       <article class="product-card">
 
         <div class="product-image" style="height:316px; display:flex; align-items:center; justify-content:center; padding:24px 16px; box-sizing:border-box; background:#fff; overflow:hidden;">
-          <img src="./IMG/ALGUNO-liquid.png" alt="ALGUNO liquid biostimulant" style="max-width:100%; max-height:100%; object-fit:contain;">
+          <img src="./IMG/ALGUNO-liquid.png" alt="ALGUNO liquid biostimulant" data-i18n-alt="prod1_alt" style="max-width:100%; max-height:100%; object-fit:contain;">
         </div>
 
         <div class="product-content">
-          <span class="product-type">Product format 01</span>
-          <h3>ALGUNO Liquid</h3>
+          <span class="product-type" data-i18n="prod_type1">Product format 01</span>
+          <h3 data-i18n="prod1_h">ALGUNO Liquid</h3>
 
-          <p style="font-size:1.4em; font-weight:700; margin-bottom:8px;">
-            Rooted in the sea, guided by science
-          </p>
+          <p data-i18n="prod1_tag" style="font-size:1.4em; font-weight:700; margin-bottom:8px;">Rooted in the sea, guided by science</p>
 
-          <p>
-            Our tested, effective seaweed biostimulant is made to help crops absorb nutrients, cope with stress and grow strong, from our shores to your fields.
-          </p>
+          <p data-i18n="prod1_p">Our tested, effective seaweed biostimulant is made to help crops absorb nutrients, cope with stress and grow strong, from our shores to your fields.</p>
 
-          <a class="btn-order" href="https://wa.me/212652836300?text=Hello%20ALGUNO%2C%20I%20would%20like%20to%20order%20ALGUNO%20Liquid.%20Could%20you%20please%20send%20me%20the%20details%3F" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Order </a>
+          <a class="btn-order" data-wa="prod1_h" data-wa-en="ALGUNO Liquid" href="https://wa.me/212652836300?text=Hello%20ALGUNO%2C%20I%20would%20like%20to%20order%20ALGUNO%20Liquid.%20Could%20you%20please%20send%20me%20the%20details%3F" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="order_btn">Order</span></a>
         </div>
 
       </article>
@@ -603,22 +611,18 @@ button.menu-toggle {
       <article class="product-card">
 
         <div class="product-image powder" style="height:316px; display:flex; align-items:center; justify-content:center; padding:24px 16px; box-sizing:border-box; background:#fff; overflow:hidden;">
-          <img src="./IMG/ALGUNO-powder.png" alt="ALGUNO Powder" style="max-width:100%; max-height:100%; object-fit:contain;">
+          <img src="./IMG/ALGUNO-powder.png" alt="ALGUNO Powder" data-i18n-alt="prod2_alt" style="max-width:100%; max-height:100%; object-fit:contain;">
         </div>
 
         <div class="product-content">
-          <span class="product-type">Product format 02</span>
-          <h3>ALGUNO Powder</h3>
+          <span class="product-type" data-i18n="prod_type2">Product format 02</span>
+          <h3 data-i18n="prod2_h">ALGUNO Powder</h3>
 
-          <p style="font-size:1.4em; font-weight:700; margin-bottom:8px;">
-            From the sea, ready for the field
-          </p>
+          <p data-i18n="prod2_tag" style="font-size:1.4em; font-weight:700; margin-bottom:8px;">From the sea, ready for the field</p>
 
-          <p>
-            Our seaweed-based product in powder form, made to support healthy, resilient crops, from our shores to your fields.
-          </p>
+          <p data-i18n="prod2_p">Our seaweed-based product in powder form, made to support healthy, resilient crops, from our shores to your fields.</p>
 
-          <a class="btn-order" href="https://wa.me/212652836300?text=Hello%20ALGUNO%2C%20I%20would%20like%20to%20order%20ALGUNO%20Powder.%20Could%20you%20please%20send%20me%20the%20details%3F" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Order </a>
+          <a class="btn-order" data-wa="prod2_h" data-wa-en="ALGUNO Powder" href="https://wa.me/212652836300?text=Hello%20ALGUNO%2C%20I%20would%20like%20to%20order%20ALGUNO%20Powder.%20Could%20you%20please%20send%20me%20the%20details%3F" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="order_btn">Order</span></a>
         </div>
 
       </article>
@@ -626,36 +630,35 @@ button.menu-toggle {
     </div>
   </div>
 </section>
+   <section class="section" id="farm">
+  <div class="container farm-grid">
+    <img src="IMG/fe.jpeg" alt="Marchica lagoon in Nador" data-i18n-alt="farm_alt" style="display:block; width:100%; height:500px; max-height:70vh; object-fit:cover; border-radius:24px;">
+    <div class="farm-copy">
+      <span class="eyebrow" data-i18n="farm_eyebrow">Our farm project</span>
+      <h2 data-i18n="farm_title">Growing our own marine resource.</h2>
+      <p data-i18n="farm_p">ALGUNO is working on the development of its own seaweed cultivation farm in the Marchica lagoon area, in Nador.</p>
+      <p></p>
+      <span class="status" data-i18n="farm_status"><i></i> Project under development</span>
+      <p style="margin-top:22px"><a class="text-link" href="#contact" data-i18n="farm_link">Discuss a collaboration <span class="arrow">→</span></a></p>
+    </div>
+  </div>
+</section>
 
-    <section class="section" id="farm">
-      <div class="container farm-grid">
-        <img src="IMG/fe.jpeg" alt="Marchica lagoon in Nador" style="display:block; width:100%; height:500px; max-height:70vh; object-fit:cover; border-radius:24px;">
-        <div class="farm-copy">
-          <span class="eyebrow">Our farm project</span>
-          <h2>Growing our own marine resource.</h2>
-          <p>ALGUNO is working on the development of its own seaweed cultivation farm in the Marchica lagoon area, in Nador.</p>
-          <p></p>
-          <span class="status"><i></i> Project under development</span>
-          <p style="margin-top:22px"><a class="text-link" href="#contact">Discuss a collaboration <span class="arrow">→</span></a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section team" id="team">
+   <section class="section team" id="team">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">The people behind ALGUNO</span>
-      <h2>A team building new possibilities.</h2>
+      <span class="eyebrow" data-i18n="team_eyebrow">The people behind ALGUNO</span>
+      <h2 data-i18n="team_title">A team building new possibilities.</h2>
       <p></p>
     </div>
     <div class="team-grid">
 
       <article class="team-card">
-        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/hamada.jpeg" alt="Abdelilah HAMADA" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
+        <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/hamada.jpeg" alt="Abdelilah HAMMADA" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
         <div class="team-info">
           <h3>Abdelilah HAMADA</h3>
-          <p>Co-Founder & Project Manager</p>
-          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Abdelilah HAMADA"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
+          <p data-i18n="role_hamada">Co-Founder & Project Manager</p>
+          <button type="button" class="email-btn" data-email="" aria-label="Copy email of Abdelilah HAMMADA"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
       </article>
 
@@ -663,8 +666,8 @@ button.menu-toggle {
         <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Talha.png" alt="Mohammed TALHA" style="object-position:50% 0%;"></div>
         <div class="team-info">
           <h3>Mohammed TALHA</h3>
-          <p>Co-Founder</p>
-          <p>Finance & Administration</p>
+          <p data-i18n="role_talha1">Co-Founder</p>
+          <p data-i18n="role_talha2">Finance & Administration</p>
           <button type="button" class="email-btn" data-email="" aria-label="Copy email of Mohammed TALHA"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
       </article>
@@ -673,7 +676,7 @@ button.menu-toggle {
         <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/SK.jpeg" alt="Soukaina AL AZZOUZI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
         <div class="team-info">
           <h3>Soukaina AL AZZOUZI</h3>
-          <p>Agri-Food R&D Officer</p>
+          <p data-i18n="role_sk">Agri-Food R&D Officer</p>
           <button type="button" class="email-btn" data-email="" aria-label="Copy email of Soukaina AL AZZOUZI"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
       </article>
@@ -682,7 +685,7 @@ button.menu-toggle {
         <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Doha3.jpeg" alt="Doha AMROUCHI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
         <div class="team-info">
           <h3>Doha AMROUCHI</h3>
-          <p>R&D Officer, Algae & Blue Carbon</p>
+          <p data-i18n="role_doha">R&D Officer, Algae & Blue Carbon</p>
           <button type="button" class="email-btn" data-email="" aria-label="Copy email of Doha AMROUCHI"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
       </article>
@@ -691,7 +694,7 @@ button.menu-toggle {
         <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Noha.jpeg" alt="Nouhayla AFSSER" style="display:block; width:100%; height:100%; object-fit:cover; object-position:center top;"></div>
         <div class="team-info">
           <h3>Nouhayla AFSSER</h3>
-          <p>R&D Officer, Crop Trials & Soil</p>
+          <p data-i18n="role_noha">R&D Officer, Crop Trials & Soil</p>
           <button type="button" class="email-btn" data-email="" aria-label="Copy email of Nouhayla AFSSER"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
       </article>
@@ -700,7 +703,7 @@ button.menu-toggle {
         <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/Kaouthar.jpeg" alt="Kaouthar ALLAOUI" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
         <div class="team-info">
           <h3>Kaouthar ALLAOUI</h3>
-          <p>R&D Officer, Aquaculture</p>
+          <p data-i18n="role_kaouthar">R&D Officer, Aquaculture</p>
           <button type="button" class="email-btn" data-email="" aria-label="Copy email of Kaouthar ALLAOUI"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
       </article>
@@ -709,7 +712,7 @@ button.menu-toggle {
         <div class="team-photo" style="height:280px; overflow:hidden;"><img src="IMG/safae.jpeg" alt="Safae HMIDATTE" style="display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%;"></div>
         <div class="team-info">
           <h3>Safae HMIDATTE</h3>
-          <p>R&D Officer, Sustainable Agriculture & Bio-resources</p>
+          <p data-i18n="role_safae">R&D Officer, Sustainable Agriculture & Bio-resources</p>
           <button type="button" class="email-btn" data-email="" aria-label="Copy email of Safae HMIDATTE"><i class="fa-regular fa-envelope"></i><span class="email-msg"></span></button>
         </div>
       </article>
@@ -721,86 +724,87 @@ button.menu-toggle {
    <section class="section" id="news">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">NEWS</span>
-      <h2>Milestones along the way.</h2>
-      <p>Awards and key moments in ALGUNO's journey.</p>
+      <span class="eyebrow" data-i18n="news_eyebrow">NEWS</span>
+      <h2 data-i18n="news_title">Milestones along the way.</h2>
+      <p data-i18n="news_text">Awards and key moments in ALGUNO's journey.</p>
     </div>
 
     <div class="news-grid">
       <article class="news-card">
-        <img src="IMG/G.jpeg" alt="Young leaders from Africa and Germany at AGYLE 2026 in Berlin">
-        <div class="news-content"><small>20 SEP 2026</small><h3>AGYLE 2026 in Berlin</h3><p>ALGUNO took part in AGYLE 2026 in Berlin, a week of exchanges with young leaders from Africa and Germany. We returned with new perspectives, new connections and renewed motivation to turn conversations into action.</p></div>
+        <img src="IMG/G.jpeg" alt="Young leaders from Africa and Germany at AGYLE 2026 in Berlin" data-i18n-alt="news1_alt">
+        <div class="news-content"><small data-i18n="news1_d">20 SEP 2026</small><h3 data-i18n="news1_t">AGYLE 2026 in Berlin</h3><p data-i18n="news1_p">ALGUNO took part in AGYLE 2026 in Berlin, a week of exchanges with young leaders from Africa and Germany. We returned with new perspectives, new connections and renewed motivation to turn conversations into action.</p></div>
       </article>
 
       <article class="news-card">
-        <img src="IMG/TPz.jpeg" alt="Receiving the Prince Talal International Prize for Human Development">
-        <div class="news-content"><small>09 DEC 2025</small><h3>Prince Talal International Prize for Human Development</h3><p>ALGUNO received the AGFUND Prince Talal International Prize for Human Development from Queen Sofia of Spain and Prince Abdulaziz bin Talal Al Saud. The prize recognises our work for SDG 14, Life Below Water, bringing local communities into a circular, environmentally friendly blue economy.</p></div>
+        <img src="IMG/TPz.jpeg" alt="Receiving the Prince Talal International Prize for Human Development" data-i18n-alt="news2_alt">
+        <div class="news-content"><small data-i18n="news2_d">09 DEC 2025</small><h3 data-i18n="news2_t">Prince Talal International Prize for Human Development</h3><p data-i18n="news2_p">ALGUNO received the AGFUND Prince Talal International Prize for Human Development from Queen Sofia of Spain and Prince Abdulaziz bin Talal Al Saud. The prize recognises our work for SDG 14, Life Below Water, bringing local communities into a circular, environmentally friendly blue economy.</p></div>
       </article>
 
       <article class="news-card">
-        <img src="IMG/Total.png" alt="ALGUNO's CEO receiving the Best Entrepreneur of 2024 award from TotalEnergies">
-        <div class="news-content"><small>08 JULY 2025</small><h3>Best Entrepreneur of 2024</h3><p>ALGUNO's CEO, Abdelilah HAMADA, was awarded and recognised as Best Entrepreneur of 2024 by TotalEnergies. This recognition motivates the whole team to give its very best in advancing the startup.</p></div>
+        <img src="IMG/Total.png" alt="ALGUNO's CEO receiving the Best Entrepreneur of 2024 award from TotalEnergies" data-i18n-alt="news3_alt">
+        <div class="news-content"><small data-i18n="news3_d">08 JULY 2025</small><h3 data-i18n="news3_t">Best Entrepreneur of 2024</h3><p data-i18n="news3_p">ALGUNO's CEO, Abdelilah HAMMADA, was awarded and recognised as Best Entrepreneur of 2024 by TotalEnergies. This recognition motivates the whole team to give its very best in advancing the startup.</p></div>
       </article>
 
       <article class="news-card">
-        <img src="IMG/T2.png" alt="ALGUNO with the Innov'Up award">
-        <div class="news-content"><small>02 NOV 2024</small><h3>Innov'Up Award for ALGUNO</h3><p>ALGUNO won the Innov'Up award at the Startupper of the Year Challenge, organised by TotalEnergies Morocco.</p></div>
+        <img src="IMG/T2.png" alt="ALGUNO with the Innov'Up award" data-i18n-alt="news4_alt">
+        <div class="news-content"><small data-i18n="news4_d">02 NOV 2024</small><h3 data-i18n="news4_t">Innov'Up Award for ALGUNO</h3><p data-i18n="news4_p">ALGUNO won the Innov'Up award at the Startupper of the Year Challenge, organised by TotalEnergies Morocco.</p></div>
       </article>
 
     </div>
   </div>
 </section>
-<section id="partners" style="padding:72px 20px; background:#ffff;">
+<section id="partners" style="padding:72px 20px; background:#fff;">
   <div style="max-width:1040px; margin:auto; text-align:center;">
-    <p style="font-size:.8rem; font-weight:800; letter-spacing:.15em; color:#0f766e; text-transform:uppercase; margin-bottom:10px;">Our partners</p>
+    <p data-i18n="partners_eyebrow" style="font-size:.8rem; font-weight:800; letter-spacing:.15em; color:#0f766e; text-transform:uppercase; margin-bottom:10px;">Our partners</p>
     <div style="display:flex; flex-wrap:wrap; gap:48px; align-items:center; justify-content:center;">
-<img src="IMG/ANDA.jpeg" alt="ANDA, National Agency for the Development of Aquaculture" style="height:100px; width:auto; max-width:100%; object-fit:contain;">     
- <img src="IMG/AGFUND_Logo_Formal_Vertical_Color.png" alt="AGFUND" style="height:150px; width:auto; max-width:100%; object-fit:contain;">
-      <img src="IMG/Prince-Talal-Prize-logo.png" alt="Prince Talal Prize" style="height:120px; width:auto; max-width:100%; object-fit:contain;">
-
+      <img src="IMG/ANDA.jpeg" alt="ANDA, National Agency for the Development of Aquaculture" data-i18n-alt="partners_anda_alt" style="height:100px; width:auto; max-width:100%; object-fit:contain;">
+      <img src="IMG/AGFUND_Logo_Formal_Vertical_Color.png" alt="AGFUND" style="height:150px; width:auto; max-width:100%; object-fit:contain;">
+      <img src="IMG/Prince-Talal-Prize-logo.png" alt="Prince Talal Prize" data-i18n-alt="partners_pt_alt" style="height:120px; width:auto; max-width:100%; object-fit:contain;">
     </div>
   </div>
 </section>
     <section class="section contact" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <span class="eyebrow">Get in touch</span>
-          <h2>Let's grow better solutions, together.</h2>
-          <p>For product information, partnerships, research collaboration or other enquiries, contact the ALGUNO team.</p>
-          <div class="socials">
-            <!-- Replace # with the company's real social media URLs -->
-<a href="https://www.linkedin.com/company/alg-uno/" target="_blank" rel="noopener noreferrer">LinkedIn</a>            
-<a href="https://www.instagram.com/alguno2023/" target="_blank" rel="noopener noreferrer">Instagram</a>            
-<a href="https://www.facebook.com/p/Alguno-100049126463758/" target="_blank" rel="noopener noreferrer">Facebook</a>
-  <a href="https://www.youtube.com/@ALGUNOmaroc" target="_blank" rel="noopener noreferrer">YouTube</a>
-        </div>
-         </div>
-
-        <div class="contact-details">
-          <div class="contact-line"><small>Email</small><a href="mailto:contact@alguno-maroc.com">contact@alguno-maroc.com</a></div>
-          <div class="contact-line"><small>Phone</small><a href="tel:+212652836300">+212 652 836 300</a></div>
-          <div class="contact-line"><small>Location</small><span>Nador, Morocco</span></div>
-<div class="contact-line"><small>Website</small><a href="https://alguno-maroc.com/" target="_blank" rel="noopener noreferrer">www.alguno-maroc.com</a></div>        </div>
+  <div class="container contact-grid">
+    <div>
+      <span class="eyebrow" data-i18n="contact_eyebrow">Get in touch</span>
+      <h2 data-i18n="contact_title">Let's grow better solutions, together.</h2>
+      <p data-i18n="contact_text">For product information, partnerships, research collaboration or other enquiries, contact the ALGUNO team.</p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/company/alg-uno/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/alguno2023/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/p/Alguno-100049126463758/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.youtube.com/@ALGUNOmaroc" target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
-                      <div style="margin-top:28px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.15);">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d79910.65254722058!2d-3.0200879328706605!3d35.16511705121182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd77a7f62be6e41b%3A0x6f1a80a88febeae!2sNador!5e1!3m2!1sfr!2sma!4v1798501351914!5m2!1sfr!2sma" width="100%" height="280" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Map of Nador and the Marchica lagoon"></iframe>
-        </div>
-    </section>
+    </div>
+
+    <div class="contact-details">
+      <div class="contact-line"><small data-i18n="contact_email">Email</small><a dir="ltr" href="mailto:contact@alguno-maroc.com">contact@alguno-maroc.com</a></div>
+      <div class="contact-line"><small data-i18n="contact_phone">Phone</small><a dir="ltr" href="tel:+212652836300">+212 652 836 300</a></div>
+      <div class="contact-line"><small data-i18n="contact_location">Location</small><span data-i18n="contact_place">Nador, Morocco</span></div>
+      <div class="contact-line"><small data-i18n="contact_web">Website</small><a dir="ltr" href="https://alguno-maroc.com/" target="_blank" rel="noopener noreferrer">www.alguno-maroc.com</a></div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.15);">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d79910.65254722058!2d-3.0200879328706605!3d35.16511705121182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd77a7f62be6e41b%3A0x6f1a80a88febeae!2sNador!5e1!3m2!1sfr!2sma!4v1798501351914!5m2!1sfr!2sma" width="100%" height="280" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Map of Nador and the Marchica lagoon"></iframe>
+  </div>
+</section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span class="footer-brand">ALGUNO</span>
-      <span>© <span id="year"></span> ALGUNO. All rights reserved.</span>
-      <span>· Nador, Morocco</span>
-    </div>
-    </footer>
-    <div id="chatbot">
+ <footer>
+  <div class="container footer-inner">
+    <span class="footer-brand">ALGUNO</span>
+    <span>© <span id="year"></span> <span data-i18n="footer_rights">ALGUNO. All rights reserved.</span></span>
+    <span data-i18n="footer_place">· Nador, Morocco</span>
+  </div>
+</footer>
+
+<div id="chatbot">
   <button id="chat-toggle" aria-label="Open ALGUNO Assistant"><i class="fa-regular fa-comment-dots"></i></button>
 
   <div id="chat-window" aria-live="polite">
     <div class="chat-head">
-      <div><strong>ALGUNO Assistant</strong><small>Free · Ask us anything</small></div>
+      <div><strong id="chat-title">ALGUNO Assistant</strong><small id="chat-sub">Free · Ask us anything</small></div>
       <button id="chat-close" aria-label="Close chat">✕</button>
     </div>
     <div id="chat-body"></div>
@@ -859,9 +863,16 @@ button.menu-toggle {
     update();
   })();
   </script>
-  <script>
+ <script>
 document.querySelectorAll(".email-btn").forEach(function (btn) {
+  var EM = {
+    en: { soon: "Email coming soon", copied: "Copied: " },
+    fr: { soon: "E-mail bientôt disponible", copied: "Copié : " },
+    ar: { soon: "البريد الإلكتروني قريباً", copied: "تم النسخ: " }
+  };
   btn.addEventListener("click", function () {
+    var lang = document.documentElement.lang || "en";
+    var m = EM[lang] || EM.en;
     var email = (btn.dataset.email || "").trim();
     var msg = btn.querySelector(".email-msg");
     function show(text) {
@@ -869,9 +880,9 @@ document.querySelectorAll(".email-btn").forEach(function (btn) {
       msg.classList.add("show");
       setTimeout(function () { msg.classList.remove("show"); }, 1800);
     }
-    if (!email) { show("Email coming soon"); return; }
+    if (!email) { show(m.soon); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(function () { show("Copied: " + email); }, function () { show(email); });
+      navigator.clipboard.writeText(email).then(function () { show(m.copied + email); }, function () { show(email); });
     } else {
       show(email);
     }
@@ -882,18 +893,59 @@ document.querySelectorAll(".email-btn").forEach(function (btn) {
 (function () {
   var ACCESS_KEY = "461d20fa-53a9-4d7f-b27f-45ab1af36156";
 
-  var FAQ = [
-    { q: "What is ALGUNO?",
-      a: "ALGUNO is a Moroccan startup founded in 2018 in Nador. We develop seaweed-based biostimulants and biofertilisers for more sustainable agriculture, and we are building our own seaweed farm in the Marchica lagoon." },
-    { q: "What products do you offer?",
-      a: "We offer two formats based on red seaweed: ALGUNO Liquid and ALGUNO Powder. You can order either one on WhatsApp from the Products section." },
-    { q: "What are the benefits of your products?",
-      a: "Our seaweed-based products are made to help crops absorb nutrients, cope with stress and grow strong, while supporting more sustainable farming." },
-    { q: "Where are you located?",
-      a: "We are based in Nador, Morocco, and our farm is in the Marchica lagoon. You can see the map in the Contact section." }
-  ];
-  var TEAM_Q = "I want to speak to a team member";
-  var TEAM_A = "Please leave us a message using the contact form below or email us at contact@alguno-maroc.com. Our team will get back to you.";
+  var L = {
+    en: {
+      title: "ALGUNO Assistant", sub: "Free · Ask us anything",
+      welcome: "Welcome to ALGUNO! How can I help you today?",
+      faq: [
+        { q: "What is ALGUNO?", a: "ALGUNO is a Moroccan startup founded in 2018 in Nador. We develop seaweed-based biostimulants and biofertilisers for more sustainable agriculture, and we are building our own seaweed farm in the Marchica lagoon." },
+        { q: "What products do you offer?", a: "We offer two formats based on red seaweed: ALGUNO Liquid and ALGUNO Powder. You can order either one on WhatsApp from the Products section." },
+        { q: "What are the benefits of your products?", a: "Our seaweed-based products are made to help crops absorb nutrients, cope with stress and grow strong, while supporting more sustainable farming." },
+        { q: "Where are you located?", a: "We are based in Nador, Morocco, and our farm is in the Marchica lagoon. You can see the map in the Contact section." }
+      ],
+      teamQ: "I want to speak to a team member",
+      teamA: "Please leave us a message using the contact form below or email us at contact@alguno-maroc.com. Our team will get back to you.",
+      name: "Your name", email: "Your email", message: "Your message",
+      send: "Send message", sending: "Sending...", back: "← Back to questions",
+      ok: "Thank you! Your message has been sent. Our team will get back to you soon.",
+      err: "Sorry, something went wrong. Please email us at contact@alguno-maroc.com.",
+      open: "Open ALGUNO Assistant", close: "Close chat"
+    },
+    fr: {
+      title: "Assistant ALGUNO", sub: "Gratuit · Posez-nous vos questions",
+      welcome: "Bienvenue chez ALGUNO ! Comment puis-je vous aider aujourd'hui ?",
+      faq: [
+        { q: "Qu'est-ce qu'ALGUNO ?", a: "ALGUNO est une startup marocaine fondée en 2018 à Nador. Nous développons des biostimulants et des biofertilisants à base d'algues marines pour une agriculture plus durable, et nous construisons notre propre ferme d'algues dans la lagune de Marchica." },
+        { q: "Quels produits proposez-vous ?", a: "Nous proposons deux formats à base d'algues rouges : ALGUNO Liquide et ALGUNO Poudre. Vous pouvez commander l'un ou l'autre sur WhatsApp depuis la section Produits." },
+        { q: "Quels sont les avantages de vos produits ?", a: "Nos produits à base d'algues sont conçus pour aider les cultures à absorber les nutriments, à faire face au stress et à se renforcer, tout en soutenant une agriculture plus durable." },
+        { q: "Où êtes-vous situés ?", a: "Nous sommes basés à Nador, au Maroc, et notre ferme se trouve dans la lagune de Marchica. Vous pouvez voir la carte dans la section Contact." }
+      ],
+      teamQ: "Je souhaite parler à un membre de l'équipe",
+      teamA: "Merci de nous laisser un message avec le formulaire ci-dessous ou de nous écrire à contact@alguno-maroc.com. Notre équipe vous répondra.",
+      name: "Votre nom", email: "Votre e-mail", message: "Votre message",
+      send: "Envoyer le message", sending: "Envoi...", back: "← Retour aux questions",
+      ok: "Merci ! Votre message a bien été envoyé. Notre équipe vous répondra bientôt.",
+      err: "Désolé, une erreur s'est produite. Merci de nous écrire à contact@alguno-maroc.com.",
+      open: "Ouvrir l'assistant ALGUNO", close: "Fermer le chat"
+    },
+    ar: {
+      title: "مساعد ALGUNO", sub: "مجاني · اسألونا أي شيء",
+      welcome: "مرحباً بكم في ALGUNO! كيف يمكنني مساعدتكم اليوم؟",
+      faq: [
+        { q: "ما هي ALGUNO؟", a: "ALGUNO شركة ناشئة مغربية تأسست عام 2018 في الناظور. نطوّر محفّزات حيوية وأسمدة حيوية قائمة على الطحالب البحرية من أجل زراعة أكثر استدامة، ونعمل على إنشاء مزرعتنا الخاصة للطحالب في بحيرة مارتشيكا." },
+        { q: "ما المنتجات التي تقدمونها؟", a: "نقدّم صيغتين قائمتين على الطحالب الحمراء: ALGUNO سائل وALGUNO مسحوق. يمكنكم طلب أيٍّ منهما عبر واتساب من قسم المنتجات." },
+        { q: "ما فوائد منتجاتكم؟", a: "صُمّمت منتجاتنا القائمة على الطحالب لمساعدة المحاصيل على امتصاص العناصر الغذائية وتحمّل الإجهاد والنمو بقوة، مع دعم زراعة أكثر استدامة." },
+        { q: "أين يقع مقركم؟", a: "مقرّنا في الناظور بالمغرب، ومزرعتنا في بحيرة مارتشيكا. يمكنكم رؤية الخريطة في قسم «اتصل بنا»." }
+      ],
+      teamQ: "أرغب في التحدث مع أحد أعضاء الفريق",
+      teamA: "المرجو ترك رسالة عبر النموذج أدناه أو مراسلتنا على contact@alguno-maroc.com. سيتواصل معكم فريقنا.",
+      name: "اسمك", email: "بريدك الإلكتروني", message: "رسالتك",
+      send: "إرسال الرسالة", sending: "جارٍ الإرسال...", back: "→ العودة إلى الأسئلة",
+      ok: "شكراً لكم! تم إرسال رسالتكم. سيتواصل معكم فريقنا قريباً.",
+      err: "عذراً، حدث خطأ ما. المرجو مراسلتنا على contact@alguno-maroc.com.",
+      open: "فتح مساعد ALGUNO", close: "إغلاق المحادثة"
+    }
+  };
 
   var toggle = document.getElementById("chat-toggle");
   var win = document.getElementById("chat-window");
@@ -902,6 +954,8 @@ document.querySelectorAll(".email-btn").forEach(function (btn) {
   var form = document.getElementById("chat-form");
   var started = false;
 
+  function C() { var l = document.documentElement.lang; return L[l] || L.en; }
+
   function add(text, who) {
     var d = document.createElement("div");
     d.className = "msg " + who;
@@ -909,34 +963,62 @@ document.querySelectorAll(".email-btn").forEach(function (btn) {
     body.appendChild(d);
     body.scrollTop = body.scrollHeight;
   }
+
+  function applyStatic() {
+    var c = C();
+    document.getElementById("chat-title").textContent = c.title;
+    document.getElementById("chat-sub").textContent = c.sub;
+    form.querySelector('[name="name"]').placeholder = c.name;
+    form.querySelector('[name="email"]').placeholder = c.email;
+    form.querySelector('[name="message"]').placeholder = c.message;
+    form.querySelector(".chat-send").textContent = c.send;
+    document.getElementById("chat-back").textContent = c.back;
+    toggle.setAttribute("aria-label", c.open);
+    document.getElementById("chat-close").setAttribute("aria-label", c.close);
+  }
+
   function showOptions() {
+    var c = C();
     opts.innerHTML = "";
-    FAQ.forEach(function (item) {
+    c.faq.forEach(function (item) {
       var b = document.createElement("button");
       b.className = "chat-opt"; b.type = "button"; b.textContent = item.q;
       b.onclick = function () { add(item.q, "user"); setTimeout(function () { add(item.a, "bot"); }, 300); };
       opts.appendChild(b);
     });
     var t = document.createElement("button");
-    t.className = "chat-opt"; t.type = "button"; t.textContent = TEAM_Q;
+    t.className = "chat-opt"; t.type = "button"; t.textContent = c.teamQ;
     t.onclick = function () {
-      add(TEAM_Q, "user");
-      setTimeout(function () { add(TEAM_A, "bot"); opts.style.display = "none"; form.hidden = false; body.scrollTop = body.scrollHeight; }, 300);
+      add(c.teamQ, "user");
+      setTimeout(function () { add(c.teamA, "bot"); opts.style.display = "none"; form.hidden = false; body.scrollTop = body.scrollHeight; }, 300);
     };
     opts.appendChild(t);
   }
+
+  function start() {
+    body.innerHTML = "";
+    form.hidden = true;
+    opts.style.display = "flex";
+    add(C().welcome, "bot");
+    showOptions();
+  }
+
   function open() {
     win.classList.add("open");
-    if (!started) { started = true; add("Welcome to ALGUNO! How can I help you today?", "bot"); showOptions(); }
+    if (!started) { started = true; start(); }
   }
+
   toggle.onclick = function () { win.classList.contains("open") ? win.classList.remove("open") : open(); };
   document.getElementById("chat-close").onclick = function () { win.classList.remove("open"); };
   document.getElementById("chat-back").onclick = function () { form.hidden = true; opts.style.display = "flex"; };
+  document.addEventListener("langchange", function () { applyStatic(); if (started) start(); });
+  applyStatic();
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    var c = C();
     var btn = form.querySelector(".chat-send");
-    btn.disabled = true; btn.textContent = "Sending...";
+    btn.disabled = true; btn.textContent = c.sending;
     var data = new FormData(form);
     data.append("access_key", ACCESS_KEY);
     data.append("subject", "New message from the ALGUNO website chatbot");
@@ -946,12 +1028,190 @@ document.querySelectorAll(".email-btn").forEach(function (btn) {
       .then(function (res) {
         if (res.success) {
           form.reset(); form.hidden = true; opts.style.display = "flex";
-          add("Thank you! Your message has been sent. Our team will get back to you soon.", "bot");
-        } else { add("Sorry, something went wrong. Please email us at contact@alguno-maroc.com.", "bot"); }
+          add(c.ok, "bot");
+        } else { add(c.err, "bot"); }
       })
-      .catch(function () { add("Sorry, something went wrong. Please email us at contact@alguno-maroc.com.", "bot"); })
-      .finally(function () { btn.disabled = false; btn.textContent = "Send message"; });
+      .catch(function () { add(c.err, "bot"); })
+      .finally(function () { btn.disabled = false; btn.textContent = C().send; });
   });
+})();
+</script>
+<script>
+(function () {
+  var T = {
+    _title: { fr: "ALGUNO | Solutions à base d'algues pour l'agriculture, Nador, Maroc", ar: "ألغونو | حلول قائمة على الطحالب لزراعة مستدامة، الناظور، المغرب" },
+    _desc:  { fr: "ALGUNO développe des solutions à base d'algues marines pour une agriculture plus durable à Nador, au Maroc.", ar: "تطوّر ألغونو حلولًا قائمة على الطحالب البحرية من أجل زراعة أكثر استدامة في الناظور بالمغرب." },
+
+    nav_about:    { fr: "À propos", ar: "من نحن" },
+    nav_approach: { fr: "Notre approche", ar: "نهجنا" },
+    nav_why:      { fr: "Pourquoi les algues ?", ar: "لماذا الطحالب؟" },
+    nav_products: { fr: "Produits", ar: "المنتجات" },
+    nav_farm:     { fr: "Notre ferme", ar: "مزرعتنا" },
+    nav_team:     { fr: "Équipe", ar: "الفريق" },
+    nav_news:     { fr: "Actualités", ar: "الأخبار" },
+    nav_contact:  { fr: "Contact", ar: "اتصل بنا" },
+
+    hero_eyebrow: { fr: "Biotechnologie marine · Nador, Maroc", ar: "التكنولوجيا الحيوية البحرية · الناظور، المغرب" },
+    hero_title:   { fr: "De la mer, <span>pour un avenir</span> plus vert.", ar: "من البحر، <span>من أجل مستقبل</span> أكثر اخضرارًا." },
+    hero_text:    { fr: "ALGUNO est une startup marocaine qui explore le potentiel des algues marines pour développer des solutions en faveur d'une agriculture plus durable.", ar: "ALGUNO شركة ناشئة مغربية تستكشف إمكانات الطحالب البحرية لتطوير حلول من أجل زراعة أكثر استدامة." },
+    hero_btn:     { fr: "Découvrir nos produits <span class=\"arrow\">↗</span>", ar: "اكتشف منتجاتنا <span class=\"arrow\">↖</span>" },
+    hero_note:    { fr: "<span></span> Transformer les ressources marines locales en innovation agricole", ar: "<span></span> نحوّل الموارد البحرية المحلية إلى ابتكار زراعي" },
+        strip1_t: { fr: "Basée à Nador, au Maroc", ar: "مقرّنا في الناظور، المغرب" },
+    strip1_s: { fr: "Ancrée dans la région méditerranéenne", ar: "متجذّرون في منطقة البحر الأبيض المتوسط" },
+    strip2_t: { fr: "Nous travaillons avec les algues rouges", ar: "نعمل مع الطحالب الحمراء" },
+    strip2_s: { fr: "Une macroalgue marine au potentiel de valorisation", ar: "طحلب بحري كبير ذو إمكانات للتثمين" },
+    strip3_t: { fr: "Fondée en 2018", ar: "تأسست عام 2018" },
+    strip3_s: { fr: "Développement de solutions agricoles à base d'algues", ar: "نطوّر حلولًا زراعية قائمة على الطحالب" },
+
+    about_alt:     { fr: "ALGUNO et la lagune de Marchica", ar: "ALGUNO وبحيرة مارتشيكا" },
+    about_eyebrow: { fr: "Qui sommes-nous", ar: "من نحن" },
+    about_title:   { fr: "Des ressources marines locales. De nouvelles perspectives pour l'agriculture.", ar: "موارد بحرية محلية. آفاق جديدة للزراعة." },
+    about_p1:      { fr: "Fondée en 2018 et basée à Nador, au Maroc, ALGUNO travaille à la valorisation des algues marines pour des applications agricoles.", ar: "تأسست ALGUNO عام 2018 ومقرّها الناظور بالمغرب، وتعمل على تثمين الطحالب البحرية لأغراض زراعية." },
+    about_link:    { fr: "Faites connaissance avec nous <span class=\"arrow\">→</span>", ar: "تعرّف علينا <span class=\"arrow\">←</span>" },
+    story_title:   { fr: "Notre histoire", ar: "قصتنا" },
+        sci_eyebrow: { fr: "Notre approche", ar: "نهجنا" },
+    sci_title:   { fr: "Relier les ressources marines aux besoins de l'agriculture.", ar: "نربط الموارد البحرية باحتياجات الزراعة." },
+    sci_text:    { fr: "ALGUNO transforme les algues marines en solutions agricoles innovantes, de la valorisation au développement de produits.", ar: "تحوّل ALGUNO الطحالب البحرية إلى حلول زراعية مبتكرة، بدءًا من التثمين وصولًا إلى تطوير المنتجات." },
+
+    sci1_n: { fr: "01 / RESSOURCE MARINE", ar: "01 / مورد بحري" },
+    sci1_t: { fr: "Valorisation des algues", ar: "تثمين الطحالب" },
+    sci1_p: { fr: "Nous nous concentrons sur l'algue rouge, une macroalgue marine, comme ressource naturelle pour l'innovation agricole.", ar: "نركّز على الطحالب الحمراء، وهي طحالب بحرية كبيرة، بوصفها مورداً طبيعياً للابتكار الزراعي." },
+
+    sci2_n: { fr: "02 / DÉVELOPPEMENT", ar: "02 / التطوير" },
+    sci2_t: { fr: "Innovation produit", ar: "ابتكار المنتجات" },
+    sci2_p: { fr: "Nous développons des biostimulants à base d'algues, par transformation et formulation en produits liquides et en poudre.", ar: "نطوّر محفّزات حيوية قائمة على الطحالب عبر المعالجة والتركيب في منتجات سائلة ومسحوق." },
+
+    sci3_n: { fr: "03 / AGRICULTURE", ar: "03 / الزراعة" },
+    sci3_t: { fr: "Applications pratiques", ar: "تطبيقات عملية" },
+    sci3_p: { fr: "Nos produits sont conçus pour soutenir la croissance des cultures, améliorer la performance des plantes et promouvoir des pratiques agricoles plus durables.", ar: "صُمّمت منتجاتنا لدعم نمو المحاصيل وتحسين أداء النباتات وتعزيز ممارسات زراعية أكثر استدامة." },
+        why_alt:     { fr: "Algue rouge", ar: "طحالب حمراء" },
+    why_eyebrow: { fr: "Pourquoi les algues ?", ar: "لماذا الطحالب؟" },
+    why_title:   { fr: "Une plante de la mer, aux bienfaits sur terre.", ar: "نبتة من البحر، لها فوائد على اليابسة." },
+
+    why1_h: { fr: "Une ressource naturelle :", ar: "مورد طبيعي:" },
+    why1_p: { fr: "Les algues poussent sans terres agricoles, sans eau douce ni engrais ajouté, et sont riches en composés bioactifs tels que les polysaccharides et les minéraux.", ar: "تنمو الطحالب دون أراضٍ زراعية أو مياه عذبة أو أسمدة مضافة، وهي غنية بمركبات نشطة بيولوجياً مثل السكريات المتعددة والمعادن." },
+
+    why2_h: { fr: "Bénéfique pour les cultures :", ar: "مفيدة للمحاصيل:" },
+    why2_p: { fr: "Les recherches montrent que les extraits d'algues peuvent aider les plantes à absorber les nutriments, à faire face à des stress comme la sécheresse et la salinité, et à renforcer leurs défenses naturelles. Nos propres essais ont montré l'efficacité de notre biostimulant.", ar: "تُظهر الأبحاث أن مستخلصات الطحالب يمكن أن تساعد النباتات على امتصاص العناصر الغذائية، وتحمّل الإجهادات مثل الجفاف والملوحة، وتقوية دفاعاتها الطبيعية. وقد أظهرت تجاربنا الخاصة فعالية محفّزنا الحيوي." },
+
+    why3_h: { fr: "Carbone bleu :", ar: "الكربون الأزرق:" },
+    why3_p: { fr: "En poussant, les algues absorbent le dioxyde de carbone par photosynthèse. En les cultivant dans la lagune, nous transformons cette croissance en une ressource utile pour l'agriculture.", ar: "أثناء نموّها، تمتص الطحالب ثاني أكسيد الكربون عبر عملية التمثيل الضوئي. وبزراعتها في البحيرة، نحوّل هذا النمو إلى مورد مفيد للزراعة." },
+        prod_eyebrow: { fr: "Nos produits", ar: "منتجاتنا" },
+    prod_title:   { fr: "Des formulations à base d'algues pour un usage agricole.", ar: "تركيبات قائمة على الطحالب للاستخدام الزراعي." },
+    prod_text:    { fr: "ALGUNO développe des produits liquides et en poudre à base d'algues rouges.", ar: "تطوّر ALGUNO منتجات سائلة ومسحوقة قائمة على الطحالب الحمراء." },
+
+    prod_type1: { fr: "Format de produit 01", ar: "صيغة المنتج 01" },
+    prod1_alt:  { fr: "Biostimulant liquide ALGUNO", ar: "محفّز حيوي سائل من ALGUNO" },
+    prod1_h:    { fr: "ALGUNO Liquide", ar: "ALGUNO سائل" },
+    prod1_tag:  { fr: "Enraciné dans la mer, guidé par la science", ar: "متجذّر في البحر ويهتدي بالعلم" },
+    prod1_p:    { fr: "Notre biostimulant à base d'algues, testé et efficace, est conçu pour aider les cultures à absorber les nutriments, à faire face au stress et à se renforcer, de nos côtes à vos champs.", ar: "صُمّم محفّزنا الحيوي المختبَر والفعّال المستخلص من الطحالب لمساعدة المحاصيل على امتصاص العناصر الغذائية وتحمّل الإجهاد والنمو بقوة، من شواطئنا إلى حقولكم." },
+
+    prod_type2: { fr: "Format de produit 02", ar: "صيغة المنتج 02" },
+    prod2_alt:  { fr: "ALGUNO Poudre", ar: "ALGUNO مسحوق" },
+    prod2_h:    { fr: "ALGUNO Poudre", ar: "ALGUNO مسحوق" },
+    prod2_tag:  { fr: "De la mer, prêt pour le champ", ar: "من البحر، جاهز للحقل" },
+    prod2_p:    { fr: "Notre produit à base d'algues sous forme de poudre, conçu pour favoriser des cultures saines et résilientes, de nos côtes à vos champs.", ar: "منتجنا القائم على الطحالب على شكل مسحوق، صُمّم لدعم محاصيل سليمة وقادرة على الصمود، من شواطئنا إلى حقولكم." },
+
+    order_btn: { fr: "Commander", ar: "اطلب الآن" },
+        farm_alt:     { fr: "La lagune de Marchica à Nador", ar: "بحيرة مارتشيكا بالناظور" },
+    farm_eyebrow: { fr: "Notre projet de ferme", ar: "مشروع مزرعتنا" },
+    farm_title:   { fr: "Cultiver notre propre ressource marine.", ar: "نزرع مورداً بحرياً خاصاً بنا." },
+    farm_p:       { fr: "ALGUNO travaille au développement de sa propre ferme de culture d'algues dans la zone de la lagune de Marchica, à Nador.", ar: "تعمل ALGUNO على إنشاء مزرعتها الخاصة لزراعة الطحالب في منطقة بحيرة مارتشيكا بالناظور." },
+    farm_status:  { fr: "<i></i> Projet en cours de développement", ar: "<i></i> مشروع قيد التطوير" },
+    farm_link:    { fr: "Discuter d'une collaboration <span class=\"arrow\">→</span>", ar: "ناقش معنا فرص التعاون <span class=\"arrow\">←</span>" },
+        team_eyebrow: { fr: "Les visages derrière ALGUNO", ar: "الأشخاص الذين يقفون وراء ALGUNO" },
+    team_title:   { fr: "Une équipe qui construit de nouvelles possibilités.", ar: "فريق يصنع إمكانيات جديدة." },
+
+    role_hamada:   { fr: "Cofondateur et chef de projet", ar: "شريك مؤسس ومدير المشروع" },
+    role_talha1:   { fr: "Cofondateur", ar: "شريك مؤسس" },
+    role_talha2:   { fr: "Finance et administration", ar: "المالية والإدارة" },
+    role_sk:       { fr: "Chargée de R&D agroalimentaire", ar: "مسؤولة البحث والتطوير في المجال الزراعي الغذائي" },
+    role_doha:     { fr: "Chargée de R&D, algues et carbone bleu", ar: "مسؤولة البحث والتطوير، الطحالب والكربون الأزرق" },
+    role_noha:     { fr: "Chargée de R&D, essais culturaux et sols", ar: "مسؤولة البحث والتطوير، التجارب الزراعية والتربة" },
+    role_kaouthar: { fr: "Chargée de R&D, aquaculture", ar: "مسؤولة البحث والتطوير، تربية الأحياء المائية" },
+    role_safae:    { fr: "Chargée de R&D, agriculture durable et bioressources", ar: "مسؤولة البحث والتطوير، الزراعة المستدامة والموارد الحيوية" },
+        news_eyebrow: { fr: "ACTUALITÉS", ar: "الأخبار" },
+    news_title:   { fr: "Étapes marquantes de notre parcours.", ar: "محطات بارزة في مسيرتنا." },
+    news_text:    { fr: "Récompenses et moments clés du parcours d'ALGUNO.", ar: "جوائز ولحظات مفصلية في مسيرة ALGUNO." },
+
+    news1_alt: { fr: "Jeunes leaders d'Afrique et d'Allemagne à l'AGYLE 2026 à Berlin", ar: "قادة شباب من أفريقيا وألمانيا في AGYLE 2026 ببرلين" },
+    news1_d:   { fr: "20 SEPT. 2026", ar: "20 شتنبر 2026" },
+    news1_t:   { fr: "AGYLE 2026 à Berlin", ar: "AGYLE 2026 في برلين" },
+    news1_p:   { fr: "ALGUNO a participé à l'AGYLE 2026 à Berlin, une semaine d'échanges avec de jeunes leaders d'Afrique et d'Allemagne. Nous en revenons avec de nouvelles perspectives, de nouvelles rencontres et une motivation renouvelée pour transformer les conversations en actions.", ar: "شاركت ALGUNO في AGYLE 2026 ببرلين، وهو أسبوع من التبادل مع قادة شباب من أفريقيا وألمانيا. عدنا بآفاق جديدة وعلاقات جديدة وحماس متجدد لتحويل الحوارات إلى أفعال." },
+
+    news2_alt: { fr: "Remise du Prix international Prince Talal pour le développement humain", ar: "تسلّم جائزة الأمير طلال الدولية للتنمية البشرية" },
+    news2_d:   { fr: "09 DÉC. 2025", ar: "09 دجنبر 2025" },
+    news2_t:   { fr: "Prix international Prince Talal pour le développement humain", ar: "جائزة الأمير طلال الدولية للتنمية البشرية" },
+    news2_p:   { fr: "ALGUNO a reçu le Prix international Prince Talal pour le développement humain de l'AGFUND des mains de la reine Sofia d'Espagne et du prince Abdulaziz bin Talal Al Saud. Ce prix récompense notre action pour l'ODD 14, Vie aquatique, en associant les communautés locales à une économie bleue circulaire et respectueuse de l'environnement.", ar: "تسلّمت ALGUNO جائزة الأمير طلال الدولية للتنمية البشرية التابعة لأغفند (AGFUND) من الملكة صوفيا والأمير عبد العزيز بن طلال آل سعود. وتكرّم الجائزة عملنا من أجل الهدف 14 من أهداف التنمية المستدامة، الحياة تحت الماء، عبر إشراك المجتمعات المحلية في اقتصاد أزرق دائري وصديق للبيئة." },
+
+    news3_alt: { fr: "Le PDG d'ALGUNO recevant le prix du meilleur entrepreneur 2024 de TotalEnergies", ar: "المدير العام لـ ALGUNO يتسلّم جائزة أفضل رائد أعمال لعام 2024 من توتال إنرجيز" },
+    news3_d:   { fr: "08 JUIL. 2025", ar: "08 يوليوز 2025" },
+    news3_t:   { fr: "Meilleur entrepreneur 2024", ar: "أفضل رائد أعمال لعام 2024" },
+    news3_p:   { fr: "Le PDG d'ALGUNO, Abdelilah HAMADA, a été récompensé et reconnu comme meilleur entrepreneur 2024 par TotalEnergies. Cette reconnaissance motive toute l'équipe à donner le meilleur d'elle-même pour faire avancer la startup.", ar: "كُرِّم المدير العام لـ ALGUNO، Abdelilah HAMADA، ونال لقب أفضل رائد أعمال لعام 2024 من توتال إنرجيز. ويحفّز هذا التقدير الفريق بأكمله على بذل أقصى جهوده للنهوض بالشركة الناشئة." },
+
+    news4_alt: { fr: "ALGUNO avec le prix Innov'Up", ar: "ALGUNO مع جائزة Innov'Up" },
+    news4_d:   { fr: "02 NOV. 2024", ar: "02 نونبر 2024" },
+    news4_t:   { fr: "Prix Innov'Up pour ALGUNO", ar: "جائزة Innov'Up لـ ALGUNO" },
+    news4_p:   { fr: "ALGUNO a remporté le prix Innov'Up lors du Startupper of the Year Challenge, organisé par TotalEnergies Maroc.", ar: "فازت ALGUNO بجائزة Innov'Up ضمن Startupper of the Year Challenge الذي تنظمه توتال إنرجيز المغرب." },
+        partners_eyebrow:  { fr: "Nos partenaires", ar: "شركاؤنا" },
+    partners_anda_alt: { fr: "ANDA, Agence nationale pour le développement de l'aquaculture", ar: "الوكالة الوطنية لتنمية تربية الأحياء المائية (ANDA)" },
+    partners_pt_alt:   { fr: "Prix Prince Talal", ar: "جائزة الأمير طلال" },
+        contact_eyebrow:  { fr: "Contactez-nous", ar: "تواصل معنا" },
+    contact_title:    { fr: "Cultivons ensemble de meilleures solutions.", ar: "لنزرع معاً حلولاً أفضل." },
+    contact_text:     { fr: "Pour toute information sur nos produits, partenariat, collaboration de recherche ou autre demande, contactez l'équipe ALGUNO.", ar: "للاستفسار عن المنتجات أو الشراكات أو التعاون البحثي أو أي طلب آخر، تواصلوا مع فريق ALGUNO." },
+    contact_email:    { fr: "E-mail", ar: "البريد الإلكتروني" },
+    contact_phone:    { fr: "Téléphone", ar: "الهاتف" },
+    contact_location: { fr: "Localisation", ar: "الموقع" },
+    contact_place:    { fr: "Nador, Maroc", ar: "الناظور، المغرب" },
+    contact_web:      { fr: "Site web", ar: "الموقع الإلكتروني" },
+        footer_rights: { fr: "ALGUNO. Tous droits réservés.", ar: "ALGUNO. جميع الحقوق محفوظة." },
+    footer_place:  { fr: "· Nador, Maroc", ar: "· الناظور، المغرب" },
+    // NEXT SECTIONS: new lines go here (do not forget the comma on the line above)
+  };
+  var WA = {
+    en: "Hello ALGUNO, I would like to order {p}. Could you please send me the details?",
+    fr: "Bonjour ALGUNO, je souhaiterais commander {p}. Pourriez-vous m'envoyer les détails ?",
+    ar: "مرحباً ALGUNO، أودّ طلب {p}. هل يمكنكم إرسال التفاصيل؟"
+  };
+  var els = document.querySelectorAll("[data-i18n]");
+  var alts = document.querySelectorAll("[data-i18n-alt]");
+  els.forEach(function (el) { el.setAttribute("data-en", el.innerHTML); });
+  alts.forEach(function (el) { el.setAttribute("data-en-alt", el.getAttribute("alt")); });
+  var meta = document.querySelector('meta[name="description"]');
+  var enTitle = document.title, enDesc = meta ? meta.content : "";
+
+  function setLang(lang) {    
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      var t = T[a.getAttribute("data-wa")];
+      var name = (lang !== "en" && t && t[lang]) ? t[lang] : a.getAttribute("data-wa-en");
+      a.href = "https://wa.me/212652836300?text=" + encodeURIComponent(WA[lang].replace("{p}", name));
+    });
+    els.forEach(function (el) {
+      var t = T[el.getAttribute("data-i18n")];
+      el.innerHTML = (lang !== "en" && t && t[lang]) ? t[lang] : el.getAttribute("data-en");
+    });
+    alts.forEach(function (el) {
+      var t = T[el.getAttribute("data-i18n-alt")];
+      el.setAttribute("alt", (lang !== "en" && t && t[lang]) ? t[lang] : el.getAttribute("data-en-alt"));
+    });
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+    document.title = (lang !== "en" && T._title[lang]) ? T._title[lang] : enTitle;
+    if (meta) meta.content = (lang !== "en" && T._desc[lang]) ? T._desc[lang] : enDesc;
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+    });
+        document.dispatchEvent(new Event("langchange"));
+    try { localStorage.setItem("alguno-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+  });
+
+  var saved = "en";
+  try { saved = localStorage.getItem("alguno-lang") || "en"; } catch (e) {}
+  if (saved !== "en") setLang(saved);
 })();
 </script>
 </body>
