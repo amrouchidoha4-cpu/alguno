@@ -434,9 +434,6 @@ button.menu-toggle {
 .chat-send:disabled { opacity:.6; cursor:wait; }
 .chat-link { background:none; border:none; color:#0f3d36; font-size:.8rem; cursor:pointer; text-decoration:underline; }
 .scroll-btns { bottom:96px !important; }
-.lang-switch { display:flex; gap:4px; align-items:center; }
-.lang-switch button { border:1px solid rgba(15,61,54,.3); background:#fff; color:#0f3d36; border-radius:999px; padding:6px 11px; font-size:.78rem; font-weight:700; cursor:pointer; }
-.lang-switch button:hover, .lang-switch button.active { background:#0f3d36; color:#fff; }
 @media (max-width:720px){ .lang-switch{order:2; margin-inline-start:auto;} .menu-toggle{order:3;} }
 
 /* Arabic (right-to-left) */
@@ -450,6 +447,59 @@ html[dir="rtl"] .hero-inner { padding-left:0 !important; }
 .hero .btn-primary { background:#1b7f6b !important; color:#fff !important; }
 .hero .btn-primary:hover { background:#23957f !important; }
 .hero-note span { background:#bfe3cc !important; }
+@media (max-width:1000px){
+  .social-float {
+    display:flex !important;
+    flex-direction:row !important;
+    position:fixed !important;
+    top:auto !important;
+    bottom:18px !important;
+    left:12px !important;
+    transform:none !important;
+    padding:5px !important;
+    gap:5px !important;
+    border-radius:999px !important;
+    z-index:9998;
+  }
+  .social-float a {
+    width:34px !important;
+    height:34px !important;
+    font-size:.95rem !important;
+  }
+}
+/* Menu button without frame */
+header .menu-toggle, .nav .menu-toggle, button.menu-toggle {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  color: #0f3d36 !important;
+  -webkit-text-fill-color: #0f3d36 !important;
+  font-size: 2rem !important;
+  line-height: 1 !important;
+  padding: 4px 8px !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-toggle:focus { outline: none; }
+.menu-toggle:focus-visible { outline: 2px solid #0f3d36; outline-offset: 2px; }
+
+/* Menu slides down */
+@keyframes menuDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.nav-links.open { animation: menuDown .3s ease; }
+.lang-switch { position:relative; display:block; }
+.lang-current { display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(15,61,54,.3); background:#fff; color:#0f3d36; border-radius:999px; padding:7px 13px; font-weight:700; font-size:.82rem; cursor:pointer; }
+.lang-current .caret { font-size:.7rem; transition:transform .2s; }
+.lang-switch.open .caret { transform:rotate(180deg); }
+.lang-menu { position:absolute; top:calc(100% + 8px); right:0; min-width:130px; background:#fff; border:1px solid #e2dccb; border-radius:12px; box-shadow:0 10px 28px rgba(0,0,0,.18); padding:6px; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity .2s, transform .2s, visibility .2s; z-index:50; }
+.lang-switch.open .lang-menu { opacity:1; visibility:visible; transform:none; }
+.lang-menu button { display:block; width:100%; text-align:left; border:none; background:transparent; color:#0f3d36; font-weight:600; font-size:.9rem; padding:9px 12px; border-radius:8px; cursor:pointer; }
+.lang-menu button:hover { background:#f6f3ea; }
+.lang-menu button.active { background:#0f3d36; color:#fff; }
+html[dir="rtl"] .lang-menu { right:auto; left:0; }
+html[dir="rtl"] .lang-menu button { text-align:right; }
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -475,11 +525,14 @@ html[dir="rtl"] .hero-inner { padding-left:0 !important; }
       <li><a href="#news" data-i18n="nav_news">News</a></li>
       <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
     </ul>
-    <div class="lang-switch" aria-label="Language">
-      <button type="button" data-lang="en" class="active">EN</button>
-      <button type="button" data-lang="fr">FR</button>
-      <button type="button" data-lang="ar">AR</button>
-    </div>
+  <div class="lang-switch">
+  <button type="button" class="lang-current" id="langCurrent" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="langLabel">EN</span><span class="caret">▾</span></button>
+  <div class="lang-menu">
+    <button type="button" data-lang="en" class="active">English</button>
+    <button type="button" data-lang="fr">Français</button>
+    <button type="button" data-lang="ar">العربية</button>
+  </div>
+</div>
   </nav>
 </header>
 <div class="social-float" aria-label="Social media">
@@ -1201,20 +1254,40 @@ document.querySelectorAll(".email-btn").forEach(function (btn) {
     document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
     document.title = (lang !== "en" && T._title[lang]) ? T._title[lang] : enTitle;
     if (meta) meta.content = (lang !== "en" && T._desc[lang]) ? T._desc[lang] : enDesc;
-    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    document.querySelectorAll(".lang-switch button[data-lang]").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-lang") === lang);
     });
         document.dispatchEvent(new Event("langchange"));
     try { localStorage.setItem("alguno-lang", lang); } catch (e) {}
   }
 
-  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+  document.querySelectorAll(".lang-switch button[data-lang]").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
   });
 
   var saved = "en";
   try { saved = localStorage.getItem("alguno-lang") || "en"; } catch (e) {}
   if (saved !== "en") setLang(saved);
+})();
+</script>
+<script>
+(function () {
+  var box = document.querySelector(".lang-switch");
+  var cur = document.getElementById("langCurrent");
+  var label = document.getElementById("langLabel");
+  if (!box || !cur) return;
+  function setLabel() { label.textContent = (document.documentElement.lang || "en").toUpperCase(); }
+  cur.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = box.classList.toggle("open");
+    cur.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", function () {
+    box.classList.remove("open");
+    cur.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("langchange", function () { setLabel(); box.classList.remove("open"); });
+  setLabel();
 })();
 </script>
 </body>
