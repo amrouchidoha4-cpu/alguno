@@ -450,21 +450,22 @@ html[dir="rtl"] .hero-inner { padding-left:0 !important; }
 @media (max-width:1000px){
   .social-float {
     display:flex !important;
-    flex-direction:row !important;
+    flex-direction:column !important;
     position:fixed !important;
-    top:auto !important;
-    bottom:18px !important;
-    left:12px !important;
-    transform:none !important;
-    padding:5px !important;
-    gap:5px !important;
-    border-radius:999px !important;
+    left:0 !important;
+    top:55% !important;
+    bottom:auto !important;
+    transform:translateY(-50%) !important;
+    padding:4px !important;
+    gap:4px !important;
+    border-radius:0 14px 14px 0 !important;
+    background:rgba(255,255,255,.92) !important;
     z-index:9998;
   }
   .social-float a {
-    width:34px !important;
-    height:34px !important;
-    font-size:.95rem !important;
+    width:30px !important;
+    height:30px !important;
+    font-size:.85rem !important;
   }
 }
 /* Menu button without frame */
@@ -500,6 +501,13 @@ header .menu-toggle, .nav .menu-toggle, button.menu-toggle {
 .lang-menu button.active { background:#0f3d36; color:#fff; }
 html[dir="rtl"] .lang-menu { right:auto; left:0; }
 html[dir="rtl"] .lang-menu button { text-align:right; }
+.socials { display:flex; flex-wrap:wrap; gap:14px; }
+.socials a.soc { width:52px; height:52px; padding:0 !important; border:none !important; border-radius:50% !important; display:inline-flex; align-items:center; justify-content:center; font-size:1.45rem; color:#fff !important; transition:transform .2s, box-shadow .2s; }
+.socials a.soc:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,.35); }
+.soc-linkedin { background:#0a66c2 !important; }
+.soc-instagram { background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%) !important; }
+.soc-facebook { background:#1877f2 !important; }
+.soc-youtube { background:#ff0000 !important; }
   </style>
   <link rel="icon" type="image/jpeg" href="IMG/logover.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -825,12 +833,12 @@ html[dir="rtl"] .lang-menu button { text-align:right; }
       <span class="eyebrow" data-i18n="contact_eyebrow">Get in touch</span>
       <h2 data-i18n="contact_title">Let's grow better solutions, together.</h2>
       <p data-i18n="contact_text">For product information, partnerships, research collaboration or other enquiries, contact the ALGUNO team.</p>
-      <div class="socials">
-        <a href="https://www.linkedin.com/company/alg-uno/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://www.instagram.com/alguno2023/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.facebook.com/p/Alguno-100049126463758/" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.youtube.com/@ALGUNOmaroc" target="_blank" rel="noopener noreferrer">YouTube</a>
-      </div>
+     <div class="socials">
+  <a class="soc soc-linkedin" href="https://www.linkedin.com/company/alg-uno/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+  <a class="soc soc-instagram" href="https://www.instagram.com/alguno2023/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+  <a class="soc soc-facebook" href="https://www.facebook.com/p/Alguno-100049126463758/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+  <a class="soc soc-youtube" href="https://www.youtube.com/@ALGUNOmaroc" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+</div>
     </div>
 
     <div class="contact-details">
